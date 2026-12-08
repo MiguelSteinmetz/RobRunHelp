@@ -159,29 +159,3 @@ h1{margin:0;font:clamp(50px,3.6vw,72px)/.95 Anton,Impact,sans-serif;text-transfo
 [data-theme=escuro] .steam{background:#EDEBF2;color:#1C1A22}
 .steam:hover{opacity:.88}
 .mfoot{align-items:center}
-
-/* Coleções */
-.cbar{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:16px}
-.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;border:1.5px solid var(--linha);background:var(--card)}
-.segl{font-size:12px;font-weight:700;opacity:.6;padding:0 8px 0 10px}
-.seg button{border:0;background:none;color:var(--tx);font:700 13px/1 Archivo,sans-serif;padding:9px 14px;border-radius:99px;cursor:pointer}
-.seg button:hover{background:color-mix(in srgb,var(--tx) 8%,var(--card))}
-.seg button[aria-pressed=true]{background:var(--tx);color:var(--card)}
-.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-content:start}
-.col{--k:#3E9B4F;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--bd);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(28,26,34,.5)}
-.col.t500{--k:var(--ouro)}.col.t150{--k:var(--roxo)}
-.colh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid var(--bd);background:color-mix(in srgb,var(--k) 12%,var(--card))}
-.colh small{display:block;font-size:12px;font-weight:700;opacity:.7}
-.cx b{font:24px/1 Anton,Impact,sans-serif;letter-spacing:.01em}
-.gan{text-align:right}
-.gan b{font:24px/1 Anton,Impact,sans-serif;color:color-mix(in srgb,var(--k) 85%,var(--mixd))}
-.colit{list-style:none;margin:0;padding:6px 16px;flex:1}
-.colit li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--linha)}
-.colit li:first-child{border-top:0}
-.colit img,.ini{width:42px;height:42px;flex:none;border-radius:10px;object-fit:cover}
-.ini{display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:color-mix(in srgb,var(--k) 80%,var(--mixd));font:20px/1 Anton,Impact,sans-serif}
-.inm{flex:1;font-weight:700;font-size:15px;line-height:1.25}
-.iq{font:18px/1 Anton,Impact,sans-serif;color:color-mix(in srgb,var(--k) 85%,var(--mixd))}
-.colf{display:flex;justify-content:space-between;gap:8px;padding:9px 16px;border-top:1px solid var(--linha);font-size:13px}
-.colf span{opacity:.7}
-.nvf a{color:inherit}
