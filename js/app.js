@@ -134,7 +134,7 @@ function render(){
   <div class="q"><span class="pins" aria-hidden="true">${Array.from({length:MAX},(_,j)=>`<i class="${j<q?'on':''}"></i>`).join('')}</span><span class="n">${q}</span></div>
   <span class="maps">${mapa&&mapa.length?`<button type="button" title="${t('Ver no mapa')}" data-k="${LISTA.push({n,mapa,area,cor:COR[g.id]})-1}">${PIN}<span class="t">${t('Mapa')}</span></button>`:''}</span>
   <button type="button" class="mais" title="${t('Ver detalhes')}">${t('Detalhes')}${SETA}</button></div>`).join('')}
- ${g.fonte?`<div class="foot">${HTML[lang].foot}</div>`:''}
+ 
 </section>`).join('');
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll('[data-h]').forEach(el=>el.innerHTML=HTML[lang][el.dataset.h]);
@@ -178,7 +178,7 @@ const ler=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const raiz=document.documentElement,btTema=document.getElementById('tema');
 function temaLabel(){const lab=raiz.dataset.theme==='escuro'?t('Modo claro'):t('Modo escuro');btTema.setAttribute('aria-label',lab);btTema.title=lab}
 btTema.addEventListener('click',()=>{raiz.dataset.theme=raiz.dataset.theme==='escuro'?'claro':'escuro';guardar('rh-tema',raiz.dataset.theme);temaLabel()});
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;guardar('rh-lang',lang);fechar(det);fechar(modal);render();renderNews();mostrar(location.hash.slice(1))});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;guardar('rh-lang',lang);fechar(det);fechar(modal);render();renderNews();renderColecoes();if(typeof pintaOnline==="function")pintaOnline();mostrar(location.hash.slice(1))});
 
 /* Novidades: entradas escritas à mão (PT e EN). Se existir news.json (gerado automaticamente da Steam), as notícias novas entram no topo. */
 const NOVIDADES=[
@@ -251,6 +251,15 @@ function renderNews(){
   c.append(h,corpo);box.append(c)});
  box.append(el('p','nvf',t('Notícias tiradas da página do ROB RUN na Steam.')));
 }
+/* Jogadores online: lê players.json da mesma pasta ({"jogadores":número,"hora":"ISO"}), gerado a partir da Steam. Sem arquivo, o contador fica escondido. */
+Object.assign(EN,{'jogando agora':'playing now','Atualizado às':'Updated at'});
+let ON=null;
+function pintaOnline(){const box=document.getElementById('online');if(!box)return;if(!ON){box.hidden=true;return}
+ box.hidden=false;document.getElementById('onN').textContent=ON.n.toLocaleString(lang==='en'?'en-US':'pt-BR');
+ box.title=ON.h?`${t('Atualizado às')} ${ON.h.toLocaleTimeString(lang==='en'?'en-US':'pt-BR',{hour:'2-digit',minute:'2-digit'})}`:''}
+function carregaOnline(){fetch('players.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+ if(j&&Number.isFinite(j.jogadores)&&j.jogadores>=0){const h=new Date(j.hora);ON={n:Math.round(j.jogadores),h:isNaN(h)?null:h}}else ON=null;pintaOnline()}).catch(()=>{ON=null;pintaOnline()})}
+carregaOnline();setInterval(carregaOnline,60000);
 fetch('news.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{if(Array.isArray(j)){EXTRA=j.filter(x=>x&&typeof x.data==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.data)&&typeof x.url==='string'&&/^https:\/\/store\.steampowered\.com\//.test(x.url)).map(x=>({data:x.data,url:x.url,title:String(x.titulo||'Update'),texto:String(x.texto||'')}));renderNews()}}).catch(()=>{});
 const nmod=document.getElementById('nmod');
 function abrirNews(n,bt){last=bt;const [,m,d]=n.data.split('-');
@@ -265,12 +274,84 @@ function abrirNews(n,bt){last=bt;const [,m,d]=n.data.split('-');
 document.getElementById('nmx').addEventListener('click',()=>fechar(nmod));
 nmod.addEventListener('click',e=>{if(e.target===nmod)fechar(nmod)});
 addEventListener('keydown',e=>{if(e.key==='Escape')fechar(nmod)});
-function mostrar(v){if(v!=='novidades')v='chaves';
+/* Coleções: dados conferidos com o MetaForge (metaforge.app/rob-run/pt/collections) em 08/12/2026.
+   [valor do caixote, valor dos itens soltos, [[nome PT, nome EN, quantidade, imagem em img/itens/], ...]] */
+const COLECOES=[
+ [500000, 68830, [["Faca Colecionável Nightfall", "Nightfall Collectible Knife", 1, "blade_5.webp"], ["Isqueiro SkyDragon", "SkyDragon Lighter", 1, "lighter_5.webp"], ["Perfume DUCHEE", "DUCHEE Perfume", 1, "perfume_5.webp"]]],
+ [500000, 75460, [["Fogareiro de Alta Precisão", "High-precision Stove", 1, "burner_3.webp"], ["Baralho Joker's Choice", "Joker's Choice Deck", 1, "poker_cards_5.webp"], ["Kit de Pólvora Refinada", "Refined Gunpowder Kit", 1, "gunpowder_3.webp"]]],
+ [500000, 77390, [["Gibi MASK", "MASK Comic Book", 1, "comics_5.webp"], ["Colar PENARAI", "PENARAI Necklace", 1, "necklace_6.webp"], ["Emblema da Royal Motors", "Royal Motors Emblem", 1, "car_parts_1.webp"]]],
+ [500000, 77660, [["Compressor Automotivo Premium", "Premium Car Compressor", 1, "car_parts_8.webp"], ["Telefone Tuver", "Tuver Phone", 1, "phone_5.webp"], ["Binóculo Tático Moderno", "Modern Tactical Binoculars", 1, "equipment_7.webp"]]],
+ [500000, 77732, [["CollectiToy x TA", "CollectiToy x TA", 1, "toy_5.webp"], ["Câmera Veicular Premium", "Premium Dashcam", 1, "car_device_5.webp"], ["Carta de Eason McKinley", "Eason McKinley Card", 1, "baseball_card_1.webp"]]],
+ [500000, 79762, [["Garrafa de Krystal Authority", "Krystal Authority Bottle", 1, "alcohol_12.webp"], ["Relógio POLEX", "POLEX Watch", 1, "watch_5.webp"], ["Preservativos Playgirl", "Playgirl Condoms", 1, "condoms_5.webp"]]],
+ [500000, 82806, [["Fones de Ouvido Beat Head", "Beat Head Headphones", 1, "headphones_5.webp"], ["Mosquetão Tático", "Tactical Carabiner", 1, "equip_carbine_4.webp"], ["Controle do Drone", "Drone Controller", 1, "weapon_trinket_3.webp"]]],
+ [500000, 84592, [["Laptop PD STATION", "PD STATION Laptop", 1, "laptop_4.webp"], ["Bobblehead Pitbull", "Pit Bull Bobblehead", 1, "car_trinket_5.webp"], ["Anel PRIDE", "PRIDE Ring", 1, "ring_6.webp"]]],
+ [500000, 87464, [["Lupas Odontológicas", "Dental Loupes", 1, "pharma_tools_5.webp"], ["Graxa Sintética para Armas", "Synthetic Gun Grease", 1, "gun_grease_3.webp"], ["Multiferramenta Colecionável", "Collectible Multitool", 1, "equipment_11.webp"]]],
+ [500000, 91282, [["Revista OPALINE", "OPALINE Magazine", 1, "journal_5.webp"], ["Brincos AMINA", "AMINA Earrings", 1, "earrings_2.webp"], ["Ampola Cosmética", "Cosmetic Ampule", 1, "vial_5.webp"]]],
+ [150000, 9060, [["Estátua de Divindade", "Deity Statue", 1, "antique_1.webp"], ["Perfume Automotivo", "Car Perfume", 1, "car_trinket_3.webp"], ["Chaveiro de Piloto", "Racer Keychain", 1, "car_trinket_4.webp"]]],
+ [150000, 10104, [["Kit de Limpeza de Armas Profissional", "Professional Gun Cleaning Kit", 1, "weapon_cleaning_2.webp"], ["Graxa Profissional para Armas", "Professional Gun Grease", 1, "gun_grease_2.webp"], ["Cronógrafo Balístico", "Ballistic Chronograph", 1, "weapon_trinket_2.webp"]]],
+ [150000, 11282, [["Gibi DIGITAL SOUL", "DIGITAL SOUL Comic Book", 1, "comics_3.webp"], ["Perfume LACROCAS", "LACROCAS Perfume", 1, "perfume_4.webp"], ["Preservativos Zipit", "Zipit Condoms", 1, "condoms_3.webp"]]],
+ [150000, 11406, [["Estátua de Divindade", "Deity Statue", 1, "antique_1.webp"], ["Frasco com Líquido", "Vial With Liquid", 1, "vial_2.webp"], ["Glicosímetro", "Glucometer", 1, "pharma_tools_3.webp"]]],
+ [150000, 13228, [["Faca Colecionável Cyber", "Cyber Collectible Knife", 1, "blade_4.webp"], ["Kit de Pólvora Padrão", "Standard Gunpowder Kit", 1, "gunpowder_2.webp"], ["Mosquetão Reforçado", "Reinforced Carabiner", 1, "equip_carbine_3.webp"]]],
+ [150000, 13326, [["Boneco CollectiToy #3", "CollectiToy #3 Figure", 1, "toy_3.webp"], ["Charutos Old Huba", "Old Huba Cigars", 1, "cigar_2.webp"], ["Baralho Mystic Card Chronicles", "Mystic Card Chronicles Deck", 1, "poker_cards_2.webp"]]],
+ [150000, 15316, [["Volante", "Steering Wheel", 1, "car_parts_5.webp"], ["Câmera Veicular", "Dashcam", 1, "car_device_3.webp"], ["Laptop HUBRID", "HUBRID Laptop", 1, "laptop_3.webp"]]],
+ [150000, 15528, [["Garrafa de Eclipse", "Eclipse Bottle", 1, "alcohol_6.webp"], ["Relógio PENARAI", "PENARAI Watch", 1, "watch_6.webp"], ["Colar REFIER", "REFIER Necklace", 1, "necklace_4.webp"]]],
+ [150000, 17974, [["Console ZTX", "ZTX Console", 1, "console_3.webp"], ["Fones de Ouvido DS MAX", "DS MAX Headphones", 1, "headphones_3.webp"], ["Anel MAFFI", "MAFFI Ring", 1, "ring_5.webp"]]],
+ [150000, 27632, [["Garrafa de Old Pocket", "Old Pocket Bottle", 4, "alcohol_10.webp"], ["Multiferramenta Premium", "Premium Multitool", 1, "equipment_10.webp"], ["Isqueiro RedOlive", "RedOlive Lighter", 2, "lighter_3.webp"]]],
+ [50000, 1126, [["Frasco com Suplementos", "Vial With Supplements", 1, "vial_1.webp"], ["Frasco com Vacina", "Vial With Vaccine", 1, "vial_3.webp"], ["Oftalmoscópio", "Ophthalmoscope", 1, "pharma_tools_6.webp"], ["Medicamentos", "Medications", 10, "pharma_pack_1.webp"]]],
+ [50000, 1230, [["Termômetro", "Thermometer", 1, "pharma_tools_1.webp"], ["Frasco com Droga Ilegal", "Vial With Illegal Drug", 1, "vial_7.webp"], ["Preservativos Burex", "Burex Condoms", 1, "condoms_1.webp"], ["Medicamentos", "Medications", 10, "pharma_pack_1.webp"]]],
+ [50000, 1266, [["Eletrônicos", "Electronics", 10, "electronics_box_1.webp"], ["Laptop AIR-P", "AIR-P Laptop", 1, "laptop_1.webp"], ["Smartphone G-FLOW", "G-FLOW Smartphone", 1, "phone_1.webp"], ["Fones de Ouvido AIRHEADS", "AIRHEADS Headphones", 1, "headphones_1.webp"]]],
+ [50000, 1356, [["Velas de Ignição", "Spark Plugs", 1, "car_parts_6.webp"], ["Farol de Carro", "Car Headlight", 1, "car_parts_2.webp"], ["DW-04", "DW-04", 1, "car_parts_4.webp"], ["Peças de Carro", "Car Parts", 10, "car_spare_parts_1.webp"]]],
+ [50000, 1380, [["Som Automotivo Barato", "Cheap Car Stereo", 1, "car_device_2.webp"], ["Câmera Veicular Econômica", "Affordable Dashcam", 1, "car_device_1.webp"], ["Dados Pendurados", "Hanging Dice", 1, "car_trinket_1.webp"], ["Peças de Carro", "Car Parts", 10, "car_spare_parts_1.webp"]]],
+ [50000, 1440, [["Garrafa de Black Pirate", "Black Pirate Bottle", 1, "alcohol_1.webp"], ["Garrafa de Severka", "Severka Bottle", 1, "alcohol_8.webp"], ["Garrafa de Happy Forester", "Happy Forester Bottle", 1, "alcohol_4.webp"], ["Álcool", "Alcohol", 10, "alcohol_box_1.webp"]]],
+ [50000, 1458, [["Garrafa de Fine Wine", "Fine Wine Bottle", 1, "alcohol_7.webp"], ["Garrafa de Diamond Breeze", "Diamond Breeze Bottle", 1, "alcohol_3.webp"], ["Garrafa de Omega", "Omega Bottle", 1, "alcohol_9.webp"], ["Álcool", "Alcohol", 10, "alcohol_box_1.webp"]]],
+ [50000, 1494, [["Conjunto de Mosquetões", "Carabiner Set", 10, "equip_carbine_1.webp"], ["Fogareiro de Acampamento", "Camping Stove", 1, "burner_1.webp"], ["Isqueiro Snap-Snap", "Snap-Snap Lighter", 1, "lighter_1.webp"], ["Mosquetão de Aço", "Steel Carabiner", 1, "equip_carbine_2.webp"]]],
+ [50000, 1506, [["Eletrônicos", "Electronics", 10, "electronics_box_1.webp"], ["Console Key-Ten-Do", "Key-Ten-Do Console", 1, "console_1.webp"], ["Fones de Ouvido MS MIC", "MS MIC Headphones", 1, "headphones_2.webp"], ["Smartphone D-MAX", "D-MAX Smartphone", 1, "phone_2.webp"]]],
+ [50000, 1570, [["Kit de Limpeza de Armas", "Gun Cleaning Kit", 1, "weapon_cleaning_1.webp"], ["Graxa para Armas", "Gun Grease", 1, "gun_grease_1.webp"], ["Kit de Pólvora Básica", "Basic Gunpowder Kit", 1, "gunpowder_1.webp"], ["Peças de Arma", "Weapon Parts", 10, "weaponparts_box_1.webp"]]],
+ [50000, 1840, [["Giroscópio", "Gyroscope", 1, "weapon_trinket_1.webp"], ["Bússola Moderna", "Modern Compass", 1, "weapon_trinket_4.webp"], ["Faca Colecionável Imperial", "Imperial Collectible Knife", 1, "blade_1.webp"], ["Peças de Arma", "Weapon Parts", 10, "weaponparts_box_1.webp"]]],
+ [50000, 2116, [["Ração de Campanha", "Field Ration", 1, "equipment_4.webp"], ["Telêmetro a Laser", "Laser Rangefinder", 1, "equipment_1.webp"], ["Binóculo", "Binoculars", 1, "equipment_2.webp"], ["Conjunto de Mosquetões", "Carabiner Set", 10, "equip_carbine_1.webp"]]],
+ [50000, 2548, [["Brincos SUGI", "SUGI Earrings", 1, "earrings_3.webp"], ["Relógio PEGIUET", "PEGIUET Watch", 1, "watch_1.webp"], ["Colar CHIPARDI", "CHIPARDI Necklace", 1, "necklace_5.webp"], ["Bijuterias", "Costume Jewelry", 10, "jewelry_pouch_1.webp"]]],
+ [50000, 2578, [["Brincos MAFFI", "MAFFI Earrings", 1, "earrings_4.webp"], ["Anel ALON GIA", "ALON GIA Ring", 1, "ring_1.webp"], ["Colar ALON GIA", "ALON GIA Necklace", 1, "necklace_1.webp"], ["Bijuterias", "Costume Jewelry", 10, "jewelry_pouch_1.webp"]]]
+];
+
+Object.assign(EN,{'Coleções':'Collections','Novidades':'News','Ordenar':'Sort','Maior ganho':'Biggest profit','Mais barato de montar':'Cheapest to build','Caixote':'Crate','Todos':'All',
+ 'Junte o conjunto completo na Mesa de Coleções e troque por um caixote que vale muito mais que os itens soltos.':'Complete a set at the Collection Table and trade it for a crate worth far more than the loose items.',
+ 'Valores e imagens das coleções: MetaForge. Os valores mudam a cada patch do jogo.':'Collection values and images: MetaForge. Values change with every game patch.',
+ 'Ganho':'Profit','$500 mil':'$500k','$150 mil':'$150k','$50 mil':'$50k','Itens soltos valem':'Loose items sell for','Caixote de':'Crate worth','itens':'items','coleções':'collections'});
+const NIVEL={500000:'t500',150000:'t150',50000:'t50'};
+let cOrd='ganho',cNiv=0;
+function renderColecoes(){
+ const box=document.getElementById('cols');box.replaceChildren();
+ const lista=COLECOES.filter(c=>!cNiv||c[0]===cNiv).slice()
+  .sort((a,b)=>cOrd==='ganho'?(b[0]-b[1])-(a[0]-a[1]):a[1]-b[1]);
+ lista.forEach(([caixa,soltos,itens])=>{
+  const c=el('article','col '+NIVEL[caixa]);
+  const h=el('div','colh');
+  const cx=el('div','cx');cx.append(el('small','',t('Caixote de')),el('b','',$f(caixa)));
+  const g=el('div','gan');g.append(el('small','',t('Ganho')),el('b','','+'+$f(caixa-soltos)));
+  h.append(cx,g);
+  const ul=el('ul','colit');
+  itens.forEach(([pt,en,q,img])=>{
+   const li=el('li');
+   if(img){const im=el('img');im.src='img/itens/'+img;im.alt='';im.loading='lazy';im.decoding='async';li.append(im)}
+   else li.append(el('span','ini',(lang==='en'?en:pt).replace(/^(Garrafa de |Frasco com |Fones de Ouvido |Kit de |Gibi )/,'').charAt(0)));
+   li.append(el('span','inm',lang==='en'?en:pt));
+   if(q>1)li.append(el('b','iq','×'+q));
+   ul.append(li)});
+  const f=el('div','colf');f.append(el('span','',t('Itens soltos valem')),el('b','',$f(soltos)));
+  c.append(h,ul,f);box.append(c)});
+ document.querySelectorAll('#cord button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===cOrd));
+ document.querySelectorAll('#cniv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===cNiv));
+}
+document.getElementById('cord').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;cOrd=b.dataset.o;renderColecoes()});
+document.getElementById('cniv').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;cNiv=+b.dataset.n;renderColecoes()});
+
+const TELAS={chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades'};
+function mostrar(v){if(!TELAS[v])v='chaves';
  document.querySelectorAll('.view').forEach(sec=>sec.hidden=sec.id!=='v-'+v);
  document.querySelectorAll('.menu a').forEach(m=>{if(m.dataset.v===v)m.setAttribute('aria-current','page');else m.removeAttribute('aria-current')});
- document.title='Robrun Help · '+t(v==='novidades'?'Novidades':'Chaves')}
+ document.title='Robrun Help · '+t(TELAS[v])}
 addEventListener('hashchange',()=>mostrar(location.hash.slice(1)));
 if(ler('rh-tema')==='escuro')raiz.dataset.theme='escuro';
 if(ler('rh-lang')==='en')lang='en';
-render();renderNews();mostrar(location.hash.slice(1));
+render();renderNews();renderColecoes();mostrar(location.hash.slice(1));
 }

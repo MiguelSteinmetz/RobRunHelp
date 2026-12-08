@@ -12,12 +12,14 @@ Abra o `index.html` no navegador. Não precisa instalar nada.
 ```
 index.html          estrutura da página (sem CSS nem JS dentro)
 css/estilo.css      visual (tema claro e escuro)
-js/app.js           dados das chaves, mapa, detalhes, idioma e Novidades
+js/app.js           dados das chaves, coleções, mapa, detalhes, idioma, Novidades e contador
 img/chaves/         imagens das chaves (.webp)
+img/itens/          ícones dos itens das coleções (MetaForge)
+img/logo.svg        logo do site
 img/mapa/           mapa de Looty Bay
 fontes/             Anton e Archivo, servidas pelo próprio site (licença OFL)
 favicon.svg         ícone da aba
-scripts/            robô que busca as notícias da Steam (roda no GitHub)
+scripts/            robôs que buscam na Steam as notícias e os jogadores online (rodam no GitHub)
 .github/workflows/  publicação automática no GitHub Pages
 ```
 
@@ -25,12 +27,11 @@ scripts/            robô que busca as notícias da Steam (roda no GitHub)
 ## Branches e versões
 
 - `main`: versão estável do site (a que vai para o ar).
-- `dev`: trabalho do dia a dia. Quando estiver bom, vai para a `main`.
-- Saves viram branches `versao-X`: `versao-0.1` (chave roxa) e `versao-0.2` (roxa + lendária, mapa, Novidades).
+- Saves viram branches `versao-X`: `versao-0.1` (chave roxa) `versao-0.2` (roxa + lendária, mapa, Novidades) e `versao-0.3` (Coleções, logo novo, contador de jogadores online).
 
 ## Publicação
 
-Cada mudança na `main` publica o site no GitHub Pages. A cada 6 horas o site é publicado de novo com as notícias novas da Steam (`news.json`, gerado na hora e nunca salvo no repositório).
+Cada mudança na `main` publica o site no GitHub Pages. A cada 10 minutos o site é publicado de novo com as notícias da Steam (`news.json`) e o número de jogadores online (`players.json`). Os dois são gerados na hora e nunca salvos no repositório. O GitHub pode atrasar essa rodada alguns minutos.
 
 ## Regras de segurança
 
