@@ -18,6 +18,12 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 
+try:
+    from zoneinfo import ZoneInfo
+    FUSO = ZoneInfo("America/Sao_Paulo")
+except Exception:  # sem base de fusos: usa UTC
+    FUSO = timezone.utc
+
 APP_ID = 4262460
 API = ("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
        f"?appid={APP_ID}&count=20&maxlength=0&format=json")
@@ -26,6 +32,12 @@ MAX_NOTICIAS = 10
 MAX_TITULO = 140
 MAX_TEXTO = 1200
 MAX_BYTES = 2_000_000  # recusa respostas gigantes
+
+# Posts que não são atualização do jogo ficam de fora da aba Novidades.
+NAO_E_UPDATE = re.compile(
+    r"steam awards|award|nominat|indica|sale\b|promo|discount|desconto|oferta|festival|next fest|wishlist|giveaway|sorteio",
+    re.I,
+)
 
 
 def baixar(url):
@@ -72,7 +84,10 @@ def converter(resposta):
         gid = str(n.get("gid", ""))
         if not gid.isdigit():
             continue
-        data = datetime.fromtimestamp(int(n.get("date", 0)), tz=timezone.utc).strftime("%Y-%m-%d")
+        if NAO_E_UPDATE.search(str(n.get("title", ""))):
+            continue
+        # Data da publicação na Steam, no horário de Brasília
+        data = datetime.fromtimestamp(int(n.get("date", 0)), tz=timezone.utc).astimezone(FUSO).strftime("%Y-%m-%d")
         saida.append({
             "data": data,
             "url": f"https://store.steampowered.com/news/app/{APP_ID}/view/{gid}",
