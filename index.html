@@ -3,53 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ROBRUN HELP: quantas mini-imperatrizes cada chave do ROB RUN precisa. Site de fã, não oficial.">
 <title>Robrun Help · Chaves</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: limpo, direto, uma tabela bem cuidada
-   IDEA: a etiqueta de chave de um chaveiro, com a contagem em destaque
-   PICTURE: a tabela é a figura; cada linha tem a contagem grande e pinos que mostram a quantidade
-   COLOUR and TYPE: grafite #1C1A22, papel #F5F4F1, roxo #7B3FD1 da chave épica como destaque; Anton + Archivo
-   LAYOUT: barra fina, título, um cartão da chave roxa com a tabela */
-:root{--r:#1C1A22;--p:#D9CCF2;--c:#F5F4F1;--roxo:#7B3FD1;--linha:color-mix(in srgb,var(--r) 16%,transparent);color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--c);color:var(--r);font:17px/1.5 Archivo,system-ui,sans-serif}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:20px max(5vw,20px);background:var(--r);color:var(--c)}
-.mark{display:flex;align-items:center;gap:10px;font:22px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
-.mark svg{width:28px;height:28px}
-.fan{font-size:13px;opacity:.85}
-main{max-width:980px;margin:0 auto;padding:64px max(5vw,20px) 80px}
-h1{margin:0;font:clamp(56px,7vw,96px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
-.sub{margin:14px 0 40px;font-size:18px;max-width:52ch}
-.card{background:#fff;border:2px solid var(--r);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px color-mix(in srgb,var(--r) 45%,transparent)}
-.ch{display:flex;align-items:center;gap:18px;padding:22px 28px;border-bottom:2px solid var(--r)}
-.kb{width:64px;height:64px;border-radius:16px;background:var(--roxo);display:grid;place-items:center;flex:none}
-.kb svg{width:38px;height:24px}
-.ch h2{margin:0;font:34px/1 Anton,Impact,sans-serif;text-transform:uppercase}
-.ch p{margin:4px 0 0;font-size:14px;font-weight:700}
-.rar{display:inline-block;background:color-mix(in srgb,var(--roxo) 14%,#fff);color:var(--roxo);border-radius:99px;padding:2px 10px;margin-right:8px}
-.tot{margin-left:auto;text-align:right;font-size:13px;font-weight:700}
-.tot b{display:block;font:30px/1 Anton,Impact,sans-serif;font-weight:400}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:13px;font-weight:700;padding:14px 28px 8px;opacity:.7}
-th:last-child,td:last-child{text-align:right}
-td{padding:18px 28px;border-top:1px solid var(--linha);vertical-align:middle}
-tbody tr:hover td{background:color-mix(in srgb,var(--p) 14%,#fff)}
-.nm{font-weight:700;font-size:18px}
-.nm small{display:block;font-weight:500;font-size:14px;opacity:.75}
-.q{display:inline-flex;align-items:center;gap:14px;justify-content:flex-end}
-.pins{display:flex;gap:5px}
-.pins i{width:12px;height:22px;border-radius:4px;background:var(--p)}
-.pins i.on{background:var(--roxo)}
-.n{color:var(--roxo);font:38px/1 Anton,Impact,sans-serif;min-width:28px;text-align:right}
-.u{font-size:13px;font-weight:700;opacity:.75;width:118px;text-align:left}
-.kc{display:flex;align-items:center;gap:20px}
-.imgs{display:flex;gap:6px;width:150px;flex:none}
-.imgs img{width:72px;height:68px;object-fit:contain;background:color-mix(in srgb,var(--p) 35%,#fff);border-radius:14px;padding:6px}
-td{padding-top:14px;padding-bottom:14px}
-.note{margin-top:22px;font-size:14px;opacity:.8}
-</style>
+<link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 <header class="bar">
@@ -71,20 +31,6 @@ td{padding-top:14px;padding-bottom:14px}
  </section>
  <p class="note">Outras chaves em breve.</p>
 </main>
-<script>
-{
-const CHAVES=[
- ['Chave do Quarto','Loja de Conveniência',1,[['ChaveCovenienciaRoxa.webp','Loja de conveniência do Recanto do Sol'],['ChaveCovenienciaCentroRoxa.webp','Loja de conveniência do centro']]],
- ['Chave das Farmácias','',1,[['ChaveFarmaciaRoxa.webp','Farmácia do Recanto do Sol'],['ChaveFarmaciaCentroRoxa.webp','Farmácia do centro']]],
- ['Chave dos Hotéis','',2,[['ChaveHoteisRoxa.webp','Hotéis']]],
- ['Chave do Posto de Gasolina','',2,[['ChavePostodeGasolinaRoxa.webp','Posto de gasolina']]],
- ['Chave das Lojas de Armas','São 2 lojas: 2 mini-imperatrizes em cada uma',2,[['ChaveLojaArmasRoxa.webp','Lojas de armas']]],
- ['Chave das Mansões','',2,[['ChaveMassoesRoxa.webp','Mansões']]],
- ['Chave da Loja de Equipamentos','',2,[['ChaveLojaEquipamentosRoxa.webp','Loja de equipamentos do Recanto do Sol'],['ChaveLojadeEquipamentosCentroRoxa.webp','Loja de equipamentos do centro']]]
-];
-const MAX=2;
-document.getElementById('rows').innerHTML=CHAVES.map(([n,d,q,imgs])=>`<tr><td><div class="kc"><div class="imgs">${imgs.map(([f,a])=>`<img src="${f}" alt="${a}" title="${a}">`).join('')}</div><div class="nm">${n}${d?`<small>${d}</small>`:''}${imgs.length>1?'<small>2 versões: Recanto do Sol e Centro</small>':''}</div></div></td><td><span class="q"><span class="pins" aria-hidden="true">${Array.from({length:MAX},(_,i)=>`<i class="${i<q?'on':''}"></i>`).join('')}</span><span class="n">${q}</span><span class="u">${q>1?'mini-imperatrizes':'mini-imperatriz'}</span></span></td></tr>`).join('');
-}
-</script>
+<script src="js/chaves.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+/* Fontes servidas pelo próprio site (licença OFL em /fontes) */
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/anton.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-style:normal;font-weight:500 700;font-display:swap;src:url(../fontes/archivo.woff2) format("woff2")}
+
+/* VOICE: limpo, direto, uma tabela bem cuidada
+   IDEA: a etiqueta de chave de um chaveiro, com a contagem em destaque
+   PICTURE: a tabela é a figura; cada linha tem a contagem grande e pinos que mostram a quantidade
+   COLOUR and TYPE: grafite #1C1A22, papel #F5F4F1, roxo #7B3FD1 da chave épica como destaque; Anton + Archivo
+   LAYOUT: barra fina, título, um cartão da chave roxa com a tabela */
+:root{--r:#1C1A22;--p:#D9CCF2;--c:#F5F4F1;--roxo:#7B3FD1;--linha:color-mix(in srgb,var(--r) 16%,transparent);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--c);color:var(--r);font:17px/1.5 Archivo,system-ui,sans-serif}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:20px max(5vw,20px);background:var(--r);color:var(--c)}
+.mark{display:flex;align-items:center;gap:10px;font:22px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.mark svg{width:28px;height:28px}
+.fan{font-size:13px;opacity:.85}
+main{max-width:980px;margin:0 auto;padding:64px max(5vw,20px) 80px}
+h1{margin:0;font:clamp(56px,7vw,96px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.sub{margin:14px 0 40px;font-size:18px;max-width:52ch}
+.card{background:#fff;border:2px solid var(--r);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px color-mix(in srgb,var(--r) 45%,transparent)}
+.ch{display:flex;align-items:center;gap:18px;padding:22px 28px;border-bottom:2px solid var(--r)}
+.kb{width:64px;height:64px;border-radius:16px;background:var(--roxo);display:grid;place-items:center;flex:none}
+.kb svg{width:38px;height:24px}
+.ch h2{margin:0;font:34px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.ch p{margin:4px 0 0;font-size:14px;font-weight:700}
+.rar{display:inline-block;background:color-mix(in srgb,var(--roxo) 14%,#fff);color:var(--roxo);border-radius:99px;padding:2px 10px;margin-right:8px}
+.tot{margin-left:auto;text-align:right;font-size:13px;font-weight:700}
+.tot b{display:block;font:30px/1 Anton,Impact,sans-serif;font-weight:400}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:700;padding:14px 28px 8px;opacity:.7}
+th:last-child,td:last-child{text-align:right}
+td{padding:18px 28px;border-top:1px solid var(--linha);vertical-align:middle}
+tbody tr:hover td{background:color-mix(in srgb,var(--p) 14%,#fff)}
+.nm{font-weight:700;font-size:18px}
+.nm small{display:block;font-weight:500;font-size:14px;opacity:.75}
+.q{display:inline-flex;align-items:center;gap:14px;justify-content:flex-end}
+.pins{display:flex;gap:5px}
+.pins i{width:12px;height:22px;border-radius:4px;background:var(--p)}
+.pins i.on{background:var(--roxo)}
+.n{color:var(--roxo);font:38px/1 Anton,Impact,sans-serif;min-width:28px;text-align:right}
+.u{font-size:13px;font-weight:700;opacity:.75;width:118px;text-align:left}
+.kc{display:flex;align-items:center;gap:20px}
+.imgs{display:flex;gap:6px;width:150px;flex:none}
+.imgs img{width:72px;height:68px;object-fit:contain;background:color-mix(in srgb,var(--p) 35%,#fff);border-radius:14px;padding:6px}
+td{padding-top:14px;padding-bottom:14px}
+.note{margin-top:22px;font-size:14px;opacity:.8}

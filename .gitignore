@@ -1,0 +1,26 @@
+# Segredos e configurações locais: NUNCA versionar
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências e builds (se um dia existirem)
+node_modules/
+dist/
+.netlify/
+.vercel/
+
+# Saves locais (no GitHub cada save vira uma branch, ex.: versao-0.1)
+versoes/
