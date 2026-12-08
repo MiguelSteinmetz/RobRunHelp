@@ -7,83 +7,268 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: limpo, direto, uma tabela bem cuidada
-   IDEA: a etiqueta de chave de um chaveiro, com a contagem em destaque
-   PICTURE: a tabela é a figura; cada linha tem a contagem grande e pinos que mostram a quantidade
-   COLOUR and TYPE: grafite #1C1A22, papel #F5F4F1, roxo #7B3FD1 da chave épica como destaque; Anton + Archivo
-   LAYOUT: barra fina, título, um cartão da chave roxa com a tabela */
-:root{--r:#1C1A22;--p:#D9CCF2;--c:#F5F4F1;--roxo:#7B3FD1;--linha:color-mix(in srgb,var(--r) 16%,transparent);color-scheme:light}
+/* VOICE: limpo, direto, tabelas bem cuidadas
+   IDEA: etiquetas de chaveiro lado a lado, uma por raridade
+   PICTURE: os cartões das chaves são a figura; imagem da chave, nome e contagem grande
+   COLOUR and TYPE: grafite #1C1A22, papel #F5F4F1, roxo #7B3FD1 (épico), dourado #C9971C (lendário); Anton + Archivo
+   LAYOUT: barra com menu, título, dois cartões lado a lado */
+:root{--r:#1C1A22;--c:#F5F4F1;--roxo:#7B3FD1;--ouro:#C9971C;--linha:color-mix(in srgb,var(--r) 12%,transparent);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--c);color:var(--r);font:17px/1.5 Archivo,system-ui,sans-serif}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:20px max(5vw,20px);background:var(--r);color:var(--c)}
+body{margin:0;background:var(--c);color:var(--r);font:16px/1.5 Archivo,system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:36px;padding:16px max(4vw,20px);background:var(--r);color:var(--c)}
 .mark{display:flex;align-items:center;gap:10px;font:22px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
 .mark svg{width:28px;height:28px}
-.fan{font-size:13px;opacity:.85}
-main{max-width:980px;margin:0 auto;padding:64px max(5vw,20px) 80px}
+.menu{display:flex;gap:6px}
+.menu a{color:var(--c);text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:99px}
+.menu a:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.menu a[aria-current=page]{background:var(--c);color:var(--r)}
+main{max-width:1360px;margin:0 auto;padding:56px max(4vw,20px) 80px}
 h1{margin:0;font:clamp(56px,7vw,96px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
-.sub{margin:14px 0 40px;font-size:18px;max-width:52ch}
-.card{background:#fff;border:2px solid var(--r);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px color-mix(in srgb,var(--r) 45%,transparent)}
-.ch{display:flex;align-items:center;gap:18px;padding:22px 28px;border-bottom:2px solid var(--r)}
-.kb{width:64px;height:64px;border-radius:16px;background:var(--roxo);display:grid;place-items:center;flex:none}
-.kb svg{width:38px;height:24px}
-.ch h2{margin:0;font:34px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.sub{margin:12px 0 36px;font-size:18px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.card{--k:var(--roxo);background:#fff;border:2px solid var(--r);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(28,26,34,.5)}
+.card.len{--k:var(--ouro)}
+.ch{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:2px solid var(--r)}
+.kb{width:58px;height:58px;border-radius:16px;background:var(--k);display:grid;place-items:center;flex:none}
+.kb svg{width:34px;height:22px}
+.ch h2{margin:0;font:30px/1 Anton,Impact,sans-serif;text-transform:uppercase}
 .ch p{margin:4px 0 0;font-size:14px;font-weight:700}
-.rar{display:inline-block;background:color-mix(in srgb,var(--roxo) 14%,#fff);color:var(--roxo);border-radius:99px;padding:2px 10px;margin-right:8px}
-.tot{margin-left:auto;text-align:right;font-size:13px;font-weight:700}
-.tot b{display:block;font:30px/1 Anton,Impact,sans-serif;font-weight:400}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:13px;font-weight:700;padding:14px 28px 8px;opacity:.7}
-th:last-child,td:last-child{text-align:right}
-td{padding:18px 28px;border-top:1px solid var(--linha);vertical-align:middle}
-tbody tr:hover td{background:color-mix(in srgb,var(--p) 14%,#fff)}
-.nm{font-weight:700;font-size:18px}
-.nm small{display:block;font-weight:500;font-size:14px;opacity:.75}
-.q{display:inline-flex;align-items:center;gap:14px;justify-content:flex-end}
-.pins{display:flex;gap:5px}
-.pins i{width:12px;height:22px;border-radius:4px;background:var(--p)}
-.pins i.on{background:var(--roxo)}
-.n{color:var(--roxo);font:38px/1 Anton,Impact,sans-serif;min-width:28px;text-align:right}
-.u{font-size:13px;font-weight:700;opacity:.75;width:118px;text-align:left}
-.kc{display:flex;align-items:center;gap:20px}
-.imgs{display:flex;gap:6px;width:150px;flex:none}
-.imgs img{width:72px;height:68px;object-fit:contain;background:color-mix(in srgb,var(--p) 35%,#fff);border-radius:14px;padding:6px}
-td{padding-top:14px;padding-bottom:14px}
-.note{margin-top:22px;font-size:14px;opacity:.8}
+.rar{display:inline-block;background:color-mix(in srgb,var(--k) 15%,#fff);color:color-mix(in srgb,var(--k) 80%,#000);border-radius:99px;padding:2px 10px;margin-right:8px}
+.th{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.65;padding:12px 24px 6px}
+.th span:last-child{margin-right:117px}
+.row{display:flex;align-items:center;gap:16px;padding:12px 24px;border-top:1px solid var(--linha)}
+.row{cursor:pointer}
+.row:hover{background:color-mix(in srgb,var(--k) 6%,#fff)}
+.imgs{display:flex;gap:6px;width:134px;flex:none}
+.imgs img,.ph{width:64px;height:60px;object-fit:contain;background:color-mix(in srgb,var(--k) 12%,#fff);border-radius:12px;padding:5px}
+.ph{display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--k) 55%,#fff)}
+.ph svg{width:32px;height:20px}
+.nm{flex:1;font-weight:700;font-size:17px;line-height:1.3}
+.nm small{display:block;font-weight:500;font-size:13px;opacity:.72;margin-top:2px}
+.q{display:flex;align-items:center;gap:10px}
+.pins{display:flex;gap:4px}
+.pins i{width:9px;height:20px;border-radius:3px;background:color-mix(in srgb,var(--k) 20%,#fff)}
+.pins i.on{background:var(--k)}
+.n{font:36px/1 Anton,Impact,sans-serif;color:var(--k);min-width:22px;text-align:right}
+.foot{padding:12px 24px;font-size:13px;border-top:1px solid var(--linha);background:color-mix(in srgb,var(--k) 6%,#fff)}
+.foot a{color:inherit;font-weight:700}
+.obs{margin-top:48px;padding-top:28px;border-top:2px solid var(--r)}
+.obs h2{margin:0 0 18px;font:30px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.obs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.obs article{background:#fff;border:1.5px solid var(--linha);border-radius:18px;padding:20px 24px}
+.obs h3{margin:0 0 6px;font-size:18px}
+.obs p{margin:0;font-size:15px;max-width:60ch}
+.maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.maps button{font:inherit;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--r);text-decoration:none;border:1.5px solid var(--linha);border-radius:99px;padding:3px 10px 3px 7px}
+.maps button:hover{border-color:var(--k);color:color-mix(in srgb,var(--k) 85%,#000)}
+.maps svg{width:13px;height:13px}
+.credit{margin-top:16px;font-size:13px;opacity:.7}
+.credit a{color:inherit;font-weight:700}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:32px;background:rgba(28,26,34,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .18s ease-out}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.modal{animation:none}}
+.mbox{width:min(900px,100%,calc((100vh - 190px)*1103/920));background:#fff;border:2px solid var(--r);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:2px solid var(--r)}
+.mhead small{font-size:12px;font-weight:700;opacity:.6}
+.mhead h3{margin:2px 0 0;font:28px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.mx{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;font-size:24px;cursor:pointer;color:var(--r)}
+.mx:hover{border-color:var(--r)}
+.mapa{position:relative;aspect-ratio:1103/920;background:#5FA9B3}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pino{position:absolute;width:0;height:0;animation:cai .35s cubic-bezier(.3,1.5,.6,1) both}
+.pino i{position:absolute;left:-14px;top:-34px;width:28px;height:28px;background:var(--k);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(0,0,0,.35);box-sizing:border-box}
+.pino i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.pino::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--k);animation:onda 1.6s ease-out infinite}
+.pino em{position:absolute;left:18px;top:-34px;white-space:nowrap;font:700 12px/1 Archivo,sans-serif;font-style:normal;background:var(--r);color:#fff;padding:6px 8px;border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.dbox{width:min(900px,100%)}
+.dh{display:flex;align-items:center;gap:16px}
+.dh .imgs{width:auto}
+.dh small{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--k) 80%,#000)}
+.dcorpo{display:grid;grid-template-columns:1fr 290px;max-height:calc(100vh - 240px);overflow:auto}
+.dloc{padding:22px 24px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st div{background:color-mix(in srgb,var(--k) 9%,#fff);border-radius:14px;padding:12px 14px}
+.st small,.top small,.lbl{display:block;font-size:12px;font-weight:700;opacity:.65}
+.st b{display:block;font:32px/1.05 Anton,Impact,sans-serif;margin-top:4px}
+.st em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#B3261E}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
+.tags li{font-size:13px;font-weight:700;border:1.5px solid var(--linha);border-radius:99px;padding:3px 10px}
+.top{margin-top:18px;border:2px solid var(--rc);border-radius:14px;padding:12px 16px;background:color-mix(in srgb,var(--rc) 10%,#fff)}
+.top div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:2px}
+.top b{font-size:18px}
+.top span{font:26px/1 Anton,Impact,sans-serif;color:color-mix(in srgb,var(--rc) 80%,#000)}
+.lbl{margin-top:18px}
+.its{list-style:none;margin:8px 0 0;padding:0}
+.its li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linha);font-weight:700;font-size:15px}
+.rr{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--rc) 80%,#000);background:color-mix(in srgb,var(--rc) 14%,#fff);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.mais{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;border-radius:99px;border:2px solid var(--k);background:#fff;color:color-mix(in srgb,var(--k) 85%,#000);font:700 13px/1 Archivo,sans-serif;cursor:pointer;padding:0 10px 0 14px;transition:.15s}
+.mais svg{width:14px;height:14px;transition:transform .15s}
+.row:hover .mais svg,.mais:hover svg{transform:translateX(2px)}
+.row:hover .mais,.mais:hover,.mais:focus-visible{background:var(--k);color:#fff}
+.dlev h4{margin:0 0 12px;font:20px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.dlev{padding:20px 24px;background:var(--c);border-left:2px solid var(--r)}
+.dlev ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dlev li{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px;font-size:13px}
+.dlev li b{display:block;font-size:15px}
+.dlev li span{opacity:.72}
+.dlev li.main{border-color:var(--k);background:color-mix(in srgb,var(--k) 9%,#fff)}
+.dlev p{margin:14px 0 0;font-size:13px;font-weight:700;opacity:.7}
+@keyframes cai{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@keyframes onda{from{transform:scale(1);opacity:.6}to{transform:scale(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pino,.pino::before{animation:none}}
+.mfoot{display:flex;justify-content:space-between;gap:16px;padding:14px 24px;font-size:14px;font-weight:700;border-top:1px solid var(--linha)}
+.mdica{font-weight:400;opacity:.55}
 </style>
 </head>
 <body>
 <header class="bar">
- <span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" fill="none" stroke="#FDF6EC" stroke-width="3"/><circle cx="14" cy="14" r="5.5" fill="none" stroke="#B794F0" stroke-width="3"/><path d="M14 8.5V6M14 22v-2.5M8.5 14H6M22 14h-2.5" stroke="#B794F0" stroke-width="3"/></svg>ROBRUN HELP</span>
+ <span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" fill="none" stroke="#F5F4F1" stroke-width="3"/><circle cx="14" cy="14" r="5.5" fill="none" stroke="#B794F0" stroke-width="3"/><path d="M14 8.5V6M14 22v-2.5M8.5 14H6M22 14h-2.5" stroke="#B794F0" stroke-width="3"/></svg>ROBRUN HELP</span>
+ <nav class="menu" aria-label="Menu"><a href="index.html" aria-current="page">Chaves</a></nav>
 </header>
 <main>
  <h1>Chaves</h1>
  <p class="sub">Quantas mini-imperatrizes você precisa para cada chave.</p>
-
- <section class="card" aria-labelledby="roxa">
-  <div class="ch">
-   <div class="kb" aria-hidden="true"><svg viewBox="0 0 46 28"><circle cx="13" cy="14" r="9" fill="none" stroke="#fff" stroke-width="5"/><path d="M22 14h21M36 14v8M42 14v6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
-   <div><h2 id="roxa">Chave roxa</h2><p><span class="rar">Épico</span>7 chaves</p></div>
+ <div class="cards" id="cards"></div>
+ <section class="obs" aria-labelledby="tobs">
+  <h2 id="tobs">Observações</h2>
+  <div class="obs-g">
+   <article><h3>Como conseguir as chaves</h3><p>As chaves caem <b>aleatoriamente</b> em cofres, armários e caixas pelo mapa. Nenhum vendedor vende chave, então o jeito é saquear e torcer. Ninguém publicou a chance de cada chave cair.</p></article>
+   <article><h3>Onde arrumar a mini-imperatriz</h3><p>Primeiro você pesquisa a <b>mini-imperatriz (Mini Drill)</b> com o Lenny, por <b>$100.000</b>. Depois ela fica à venda no <b>Trade Laptop nível II</b>, por cerca de <b>$18.000</b> cada.</p></article>
   </div>
-  <table>
-   <thead><tr><th>Chave</th><th>Mini-imperatrizes</th></tr></thead>
-   <tbody id="rows"></tbody>
-  </table>
  </section>
- <p class="note">Outras chaves em breve.</p>
+ 
 </main>
+<div class="modal" id="modal" hidden>
+ <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mhead"><div><small>Onde fica</small><h3 id="mt"></h3></div><button type="button" class="mx" id="mx" aria-label="Fechar">×</button></div>
+  <div class="mapa" id="mapa"><img src="MapaLootyBay.webp" alt="Mapa de Looty Bay"><div id="mpins"></div></div>
+  <div class="mfoot"><span id="mlugar"></span><span class="mdica">Esc ou clique fora para fechar</span></div>
+ </div>
+</div>
+<div class="modal" id="det" hidden>
+ <div class="mbox dbox" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="mhead"><div class="dh"><div class="imgs" id="dimg"></div><div><small id="drar"></small><h3 id="dt"></h3></div></div><button type="button" class="mx" id="dx" aria-label="Fechar">×</button></div>
+  <div class="dcorpo">
+   <div class="dloc" id="dloc"></div>
+   <aside class="dlev"><h4>O que levar</h4><ul id="dlev"></ul></aside>
+  </div>
+  <div class="mfoot"><span class="mdica">Dados de guias da comunidade (wikily.gg e MetaForge). Ainda não conferidos no jogo.</span><span class="mdica">Esc para fechar</span></div>
+ </div>
+</div>
 <script>
 {
-const CHAVES=[
- ['Chave do Quarto','Loja de Conveniência',1,[['ChaveCovenienciaRoxa.webp','Loja de conveniência do Recanto do Sol'],['ChaveCovenienciaCentroRoxa.webp','Loja de conveniência do centro']]],
- ['Chave das Farmácias','',1,[['ChaveFarmaciaRoxa.webp','Farmácia do Recanto do Sol'],['ChaveFarmaciaCentroRoxa.webp','Farmácia do centro']]],
- ['Chave dos Hotéis','',2,[['ChaveHoteisRoxa.webp','Hotéis']]],
- ['Chave do Posto de Gasolina','',2,[['ChavePostodeGasolinaRoxa.webp','Posto de gasolina']]],
- ['Chave das Lojas de Armas','São 2 lojas: 2 mini-imperatrizes em cada uma',2,[['ChaveLojaArmasRoxa.webp','Lojas de armas']]],
- ['Chave das Mansões','',2,[['ChaveMassoesRoxa.webp','Mansões']]],
- ['Chave da Loja de Equipamentos','',2,[['ChaveLojaEquipamentosRoxa.webp','Loja de equipamentos do Recanto do Sol'],['ChaveLojadeEquipamentosCentroRoxa.webp','Loja de equipamentos do centro']]]
+const KEY='<svg viewBox="0 0 46 28" aria-hidden="true"><circle cx="13" cy="14" r="9" fill="none" stroke="#fff" stroke-width="5"/><path d="M22 14h21M36 14v8M42 14v6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+const KEYPH=KEY.replaceAll('#fff','#C9971C');
+const RS='2 versões: Recanto do Sol e Centro';
+const GRUPOS=[
+ {id:'roxa',cls:'',nome:'Chave roxa',rar:'Épico',chaves:[
+  ['Chave do Quarto','Loja de Conveniência',1,[['ChaveCovenienciaRoxa.webp','Loja de conveniência do Recanto do Sol'],['ChaveCovenienciaCentroRoxa.webp','Loja de conveniência do centro']],RS,[['Recanto do Sol',245,580],['Centro',976,431]]],
+  ['Chave das Farmácias','',1,[['ChaveFarmaciaRoxa.webp','Farmácia do Recanto do Sol'],['ChaveFarmaciaCentroRoxa.webp','Farmácia do centro']],RS,[['Recanto do Sol',342,615],['Centro',855,565]]],
+  ['Chave dos Hotéis','',2,[['ChaveHoteisRoxa.webp','Hotéis']],'',[['',263,666],['',332,668]],'Recanto do Sol'],
+  ['Chave do Posto de Gasolina','',2,[['ChavePostodeGasolinaRoxa.webp','Posto de gasolina']],'',[['',760,556]],'Centro'],
+  ['Chave das Lojas de Armas','São 2 lojas: 2 mini-imperatrizes em cada uma',2,[['ChaveLojaArmasRoxa.webp','Lojas de armas']],'',[['Recanto do Sol',305,626],['Centro',918,747]]],
+  ['Chave Mansão','',2,[['ChaveMassoesRoxa.webp','Mansão']],'',[['',310,261]],'Loraine Hills'],
+  ['Chave da Loja de Equipamentos','',2,[['ChaveLojaEquipamentosRoxa.webp','Loja de equipamentos do Recanto do Sol'],['ChaveLojadeEquipamentosCentroRoxa.webp','Loja de equipamentos do centro']],RS,[['Recanto do Sol',315,588],['Centro',825,747]]]
+ ]},
+ {id:'lendaria',cls:'len',nome:'Chave lendária',rar:'Lendário',fonte:true,chaves:[
+  ['Cartão do Grand Hotel','Abre o depósito secreto',2,[['ChaveGrandHotelDourada.webp','Cartão do Grand Hotel']],'',[['',287,477]],'Recanto do Sol'],
+  ['Cartão da Delegacia','Abre a sala trancada',3,[['ChaveDelegaciaDourada.webp','Cartão da Delegacia']],'',[['',513,647]],'Palmside'],
+  ['Cartão da Galeria de Arte','Abre o cofre da galeria',2,[['ChaveGaleriaDourada.webp','Cartão da Galeria de Arte']],'',[['',553,750]],'Palmside'],
+  ['Cartão do Chalé','Abre o porão do chalé',2,[['ChaveChalesDourada.webp','Cartão do Chalé']],'',[['',356,211]],'Loraine Hills'],
+  ['Chave VIP da Boate','Abre a sala VIP do Strip Club',2,[['ChaveBoateDourada.webp','Chave VIP da Boate']],'',[['',179,667]],'Recanto do Sol'],
+  ['Chave do Posto de Gasolina','Abre a sala escondida da direita',2,[['ChavePostoDeGasolinaDourada.webp','Chave lendária do Posto de Gasolina']],'',[['',760,556]],'Centro']
+ ]}
 ];
-const MAX=2;
-document.getElementById('rows').innerHTML=CHAVES.map(([n,d,q,imgs])=>`<tr><td><div class="kc"><div class="imgs">${imgs.map(([f,a])=>`<img src="${f}" alt="${a}" title="${a}">`).join('')}</div><div class="nm">${n}${d?`<small>${d}</small>`:''}${imgs.length>1?'<small>2 versões: Recanto do Sol e Centro</small>':''}</div></div></td><td><span class="q"><span class="pins" aria-hidden="true">${Array.from({length:MAX},(_,i)=>`<i class="${i<q?'on':''}"></i>`).join('')}</span><span class="n">${q}</span><span class="u">${q>1?'mini-imperatrizes':'mini-imperatriz'}</span></span></td></tr>`).join('');
+const MAX=3;
+const AMB='Recanto do Sol e Centro (as duas são iguais)';
+const DET={
+ roxa0:{nome:AMB,hack:1,cam:1,caixas:[[2,'cofres'],[4,'armários'],[2,'armários de escritório']],
+  itens:[['Garrafa Diamond Breeze','Incomum'],['Garrafa Black Pirate','Incomum'],['Garrafa Krystal Light','Épico'],['Garrafa Golden Jaguar','Lendário']],top:['Garrafa Golden Jaguar',27700],
+  levar:[['Chave de cofre','abre um dos cofres sem furar'],['Pendrive hacker','para o ponto de hack']]},
+ roxa1:{nome:AMB,hack:1,cam:1,caixas:[[2,'cofres'],[4,'armários'],[3,'armários de escritório']],
+  itens:[['Analgésicos','Incomum'],['Camisinhas Zipit','Épico'],['Medidor de pressão','Épico'],['Ampola Cosmética','Lendário']],top:['Ampola Cosmética',25216],
+  levar:[['Chave de cofre','abre um dos cofres sem furar'],['Pendrive hacker','para o ponto de hack']]},
+ roxa2:{nome:'Hotel do Recanto do Sol',hack:1,cam:2,caixas:[[3,'cofres'],[5,'armários de escritório'],[2,'armários']],
+  itens:[['Boneco CollectiToy #2','Incomum'],["Baralho Ace's Dominion",'Incomum'],['Isqueiro RedOlive','Épico'],['Disco de Platina','Lendário']],top:['Disco de Platina',36936],
+  levar:[['Chave de cofre','abre um dos cofres sem furar'],['Pendrive hacker','para o ponto de hack']]},
+ roxa3:{nome:'Centro',hack:2,cam:1,caixas:[[4,'cofres'],[4,'armários'],[4,'armários de ferramentas'],[1,'armário de escritório']],
+  itens:[['Garrafa Black Pirate','Incomum'],['Som de carro barato','Incomum'],['Volante','Épico'],['Compressor Premium de Carro','Lendário']],top:['Compressor Premium de Carro',29760],
+  levar:[['Chave de cofre','abre um dos cofres sem furar'],['Pendrive hacker','2 pontos de hack']]},
+ roxa4:{nome:AMB,hack:1,cam:1,extra:'2 detectores de metal',caixas:[[2,'cofres'],[3,'armários'],[3,'armários de escritório']],
+  itens:[['Munição de fuzil','Comum'],['Kit de limpeza de arma','Épico'],['Fuzil RC 5.56 Mk3','Épico'],['Controle de Drone','Lendário']],top:['Controle de Drone',24890],
+  levar:[['Pendrive hacker','para o ponto de hack']]},
+ roxa5:{nome:'Loraine Hills',hack:0,cam:4,extra:'Tem alarme',caixas:[[1,'cofre'],[3,'armários'],[2,'criados-mudos']],
+  itens:[['Perfume FLERS','Incomum'],['Card Bradley Sanderson','Épico'],['Gibi DIGITAL SOUL','Épico'],['Revista OPALINE','Lendário']],top:['Revista OPALINE',0],
+  levar:[['Chave de cofre','abre o cofre sem furar']]},
+ roxa6:{nome:AMB,hack:1,cam:1,caixas:[[2,'cofres'],[3,'armários'],[2,'armários de escritório']],
+  itens:[['Binóculo','Incomum'],['Fogareiro','Épico'],['Multiferramenta de Colecionador','Lendário']],top:['Multiferramenta de Colecionador',30400],
+  levar:[['Pendrive hacker','para o ponto de hack']]},
+ lendaria0:{nome:'Grand Hotel · Recanto do Sol',hack:1,cam:5,caixas:[[2,'cofres'],[2,'armários de escritório']],
+  itens:[['Colar PENARAI','Lendário'],['Relógio POLEX','Lendário'],['Anel PRIDE','Lendário'],['Brincos AMINA','Lendário']],top:['Anel PRIDE',34876],
+  levar:[['Jammer','para levar o carro da exposição'],['Pendrive hacker','para o ponto de hack']]},
+ lendaria1:{nome:'Delegacia · Palmside',hack:1,cam:4,caixas:[[3,'cofres'],[13,'armários'],[1,'armário de escritório']],
+  itens:[['Dinheiro','Incomum'],['Pó','Épico'],['Fuzil RC 5.56 Mk3','Épico']],top:['Fuzil RC 5.56 Mk3',12800],
+  levar:[['Cartão de identidade','abre o arsenal (troca por 20 Evidências)'],['Pendrive hacker','para o ponto de hack']]},
+ lendaria2:{nome:'Galeria de Arte · Palmside',hack:1,cam:4,caixas:[[2,'cofres']],
+  itens:[['Estátua de Divindade','Épico'],['Estátua do Gato Dourado','Épico'],['Estátua Stone Maiden','Lendário'],['Quadro','Lendário']],top:['Estátua Stone Maiden',27420],
+  levar:[['Cortador de vidro','para levar a peça da exposição (troca por 3 Code Tablets)'],['Pendrive hacker','para o ponto de hack']]},
+ lendaria3:{nome:'Chalé nº 3 · Loraine Hills',hack:1,cam:2,extra:'Tem alarme',caixas:[[2,'cofres'],[8,'armários'],[1,'armário de ferramentas']],
+  itens:[['Perfume FLERS','Incomum'],['Gibi TADASHI','Incomum'],['Pó','Épico'],['Revista VELVET RIOT','Épico']],top:null,
+  levar:[['Pendrive hacker','para o ponto de hack']]},
+ lendaria4:{nome:'Boate · Recanto do Sol',hack:1,cam:3,extra:'Tem alarme',caixas:[[3,'cofres'],[4,'cômodas'],[2,'armários'],[1,'armário de escritório']],
+  itens:[['Dinheiro','Incomum'],['Baralho Mystic Card Chronicles','Épico'],['Camisinhas LUX','Épico'],['Garrafa Golden Jaguar','Lendário']],top:['Garrafa Golden Jaguar',27700],
+  levar:[['Chave de cofre','abre um dos cofres sem furar'],['Pendrive hacker','para o ponto de hack']]},
+};
+DET.lendaria5=DET.roxa3;
+const $f=v=>'$'+v.toLocaleString('pt-BR');
+const RARCOR={Comum:'#8A8794',Incomum:'#3E9B4F','Épico':'#7B3FD1','Lendário':'#C9971C'};
+const rar=r=>`<span class="rr" style="--rc:${RARCOR[r]}">${r}</span>`;
+const MW=1103,MH=920,COR={roxa:'#7B3FD1',lendaria:'#C9971C'};const LISTA=[];
+const INFO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="4.9" r="1.1" fill="currentColor"/></svg>';
+const PIN='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="6" r="1.6" fill="currentColor"/></svg>';
+document.getElementById('cards').innerHTML=GRUPOS.map(g=>`<section class="card ${g.cls}" aria-labelledby="${g.id}">
+ <div class="ch"><div class="kb">${KEY}</div><div><h2 id="${g.id}">${g.nome}</h2><p><span class="rar">${g.rar}</span>${g.chaves.length} chaves</p></div></div>
+ <div class="th"><span>Chave</span><span>Mini-imperatrizes</span></div>
+ ${g.chaves.map(([n,d,q,imgs,extra,mapa,area],i)=>`<div class="row" data-d="${g.id+i}" data-q="${q}" data-n="${n}" data-cor="${COR[g.id]}" data-rar="${g.rar}"><div class="imgs">${imgs.length?imgs.map(([f,a])=>`<img src="${f}" alt="${a}" title="${a}">`).join(''):`<span class="ph" title="Imagem em breve">${KEYPH}</span>`}</div>
+  <div class="nm">${n}${d?`<small>${d}</small>`:''}${extra?`<small>${extra}</small>`:''}<span class="maps">${mapa&&mapa.length?`<button type="button" data-k="${LISTA.push({n,mapa,area,cor:COR[g.id]})-1}">${PIN}Ver no mapa</button>`:''}</span></div>
+  <div class="q"><span class="pins" aria-hidden="true">${Array.from({length:MAX},(_,i)=>`<i class="${i<q?'on':''}"></i>`).join('')}</span><span class="n" aria-label="${q} mini-imperatrizes">${q}</span></div><button type="button" class="mais" aria-label="Ver detalhes de ${n}" title="Ver detalhes">Detalhes<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join('')}
+ ${g.fonte?'<div class="foot">Números das chaves lendárias tirados de guias da comunidade (<a href="https://metaforge.app/rob-run">MetaForge</a>), ainda não conferidos no jogo.</div>':''}
+</section>`).join('');
+const modal=document.getElementById('modal');let last=null;
+function abrir(b){last=b;const k=LISTA[+b.dataset.k];
+ document.getElementById('mt').textContent=k.n;modal.style.setProperty('--k',k.cor);
+ document.getElementById('mpins').innerHTML=k.mapa.map(([l,x,y],i)=>`<span class="pino" style="left:${x/MW*100}%;top:${y/MH*100}%;animation-delay:${i*60}ms"><i></i>${l?`<em>${l}</em>`:''}</span>`).join('');
+ const lugares=[...new Set(k.mapa.map(m=>m[0]).filter(Boolean))];
+ document.getElementById('mlugar').textContent=(k.area||lugares.join(' e '))+(k.mapa.length>1?` · ${k.mapa.length} lugares no mapa`:'');
+ modal.hidden=false;document.getElementById('mx').focus()}
+function fechar(){modal.hidden=true;if(last)last.focus()}
+const det=document.getElementById('det');
+function abrirDet(row){last=row.querySelector('.mais');const k=DET[row.dataset.d],q=+row.dataset.q;
+ det.style.setProperty('--k',row.dataset.cor);
+ document.getElementById('dimg').innerHTML=row.querySelector('.imgs').innerHTML;
+ document.getElementById('dt').textContent=row.dataset.n;
+ document.getElementById('drar').textContent=k.nome;
+ const tot=k.caixas.reduce((t,c)=>t+c[0],0);
+ document.getElementById('dloc').innerHTML=`<div class="st">
+   <div><small>Pontos de hack</small><b>${k.hack||'Nenhum'}</b></div>
+   <div><small>Caixas para abrir</small><b>${tot}</b></div>
+   <div><small>Câmeras</small><b>${k.cam}</b>${k.extra?`<em>${k.extra}</em>`:''}</div></div>
+  <ul class="tags">${k.caixas.map(([n,t])=>`<li>${n} ${t}</li>`).join('')}</ul>
+  ${k.top?`<div class="top" style="--rc:${RARCOR[k.itens.find(i=>i[0]===k.top[0])[1]]}"><small>Item mais caro que pode aparecer</small><div><b>${k.top[0]}</b>${k.top[1]?`<span>${$f(k.top[1])}</span>`:''}</div></div>`:''}
+  <small class="lbl">Itens que podem aparecer</small>
+  <ul class="its">${k.itens.map(([n,r])=>`<li><span>${n}</span>${rar(r)}</li>`).join('')}</ul>`;
+ const lev=[[`${q} mini-imperatriz${q>1?'es':''}`,'para furar os cofres da chave'],...k.levar];
+ document.getElementById('dlev').innerHTML=lev.map(([a,b],i)=>`<li${i?'':' class="main"'}><b>${a}</b><span>${b}</span></li>`).join('');
+ det.hidden=false;document.getElementById('dx').focus()}
+function fecharDet(){det.hidden=true;if(last)last.focus()}
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)return abrir(b);const r=e.target.closest('.row');if(r)abrirDet(r)});
+document.getElementById('dx').addEventListener('click',fecharDet);
+det.addEventListener('click',e=>{if(e.target===det)fecharDet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!det.hidden)fecharDet()});
+document.getElementById('mx').addEventListener('click',fechar);
+modal.addEventListener('click',e=>{if(e.target===modal)fechar()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)fechar()});
 }
 </script>
 </body>
