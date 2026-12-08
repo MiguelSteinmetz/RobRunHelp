@@ -14,7 +14,7 @@
 <body>
 <header class="bar">
  <span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" fill="none" stroke="#F5F4F1" stroke-width="3"/><circle cx="14" cy="14" r="5.5" fill="none" stroke="#B794F0" stroke-width="3"/><path d="M14 8.5V6M14 22v-2.5M8.5 14H6M22 14h-2.5" stroke="#B794F0" stroke-width="3"/></svg>ROBRUN HELP</span>
- <nav class="menu" aria-label="Menu"><a href="#chaves" data-v="chaves" aria-current="page" data-t="Chaves">Chaves</a><a href="#novidades" data-v="novidades" data-t="Novidades">Novidades</a></nav>
+ <nav class="menu" aria-label="Menu"><a href="#chaves" data-v="chaves" aria-current="page" data-t="Chaves">Chaves</a><a href="#colecoes" data-v="colecoes" data-t="Coleções">Coleções</a><a href="#novidades" data-v="novidades" data-t="Novidades">Novidades</a></nav>
  <div class="ctrls">
   <button type="button" class="tema" id="tema" aria-label="Modo escuro" data-ta="Modo escuro"><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
@@ -33,6 +33,15 @@
    </div>
   </section>
  </div>
+ </div>
+ <div class="view" id="v-colecoes" hidden>
+  <div class="topo"><h1 data-t="Coleções">Coleções</h1><p class="sub" data-t="Junte o conjunto completo na Mesa de Coleções e troque por um caixote que vale muito mais que os itens soltos.">Junte o conjunto completo na Mesa de Coleções e troque por um caixote que vale muito mais que os itens soltos.</p></div>
+  <div class="cbar">
+   <div class="seg" id="cord" role="group" aria-label="Ordenar"><span class="segl" data-t="Ordenar">Ordenar</span><button type="button" data-o="ganho" aria-pressed="true" data-t="Maior ganho">Maior ganho</button><button type="button" data-o="itens" aria-pressed="false" data-t="Mais barato de montar">Mais barato de montar</button></div>
+   <div class="seg" id="cniv" role="group" aria-label="Caixote"><span class="segl" data-t="Caixote">Caixote</span><button type="button" data-n="0" aria-pressed="true" data-t="Todos">Todos</button><button type="button" data-n="500000" aria-pressed="false" data-t="$500 mil">$500 mil</button><button type="button" data-n="150000" aria-pressed="false" data-t="$150 mil">$150 mil</button><button type="button" data-n="50000" aria-pressed="false" data-t="$50 mil">$50 mil</button></div>
+  </div>
+  <div class="cols" id="cols"></div>
+  <p class="nvf"><span data-t="Valores das coleções conferidos com o MetaForge. Mudam a cada patch do jogo.">Valores das coleções conferidos com o MetaForge. Mudam a cada patch do jogo.</span> <a href="https://metaforge.app/rob-run/pt/collections" target="_blank" rel="noopener noreferrer">metaforge.app</a></p>
  </div>
  <div class="view" id="v-novidades" hidden>
   <div class="topo"><h1 data-t="Novidades">Novidades</h1><p class="sub" data-t="O que mudou em cada atualização do jogo.">O que mudou em cada atualização do jogo.</p></div>

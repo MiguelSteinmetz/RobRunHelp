@@ -12,9 +12,10 @@ Abra o `index.html` no navegador. Não precisa instalar nada.
 ```
 index.html          estrutura da página (sem CSS nem JS dentro)
 css/estilo.css      visual (tema claro e escuro)
-js/app.js           dados das chaves, mapa, detalhes, idioma e Novidades
+js/app.js           dados das chaves, coleções, mapa, detalhes, idioma e Novidades
 img/chaves/         imagens das chaves (.webp)
 img/mapa/           mapa de Looty Bay
+img/itens/          ícones dos itens das coleções
 fontes/             Anton e Archivo, servidas pelo próprio site (licença OFL)
 favicon.svg         ícone da aba
 scripts/            robô que busca as notícias da Steam (roda no GitHub)

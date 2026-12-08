@@ -178,7 +178,7 @@ const ler=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const raiz=document.documentElement,btTema=document.getElementById('tema');
 function temaLabel(){const lab=raiz.dataset.theme==='escuro'?t('Modo claro'):t('Modo escuro');btTema.setAttribute('aria-label',lab);btTema.title=lab}
 btTema.addEventListener('click',()=>{raiz.dataset.theme=raiz.dataset.theme==='escuro'?'claro':'escuro';guardar('rh-tema',raiz.dataset.theme);temaLabel()});
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;guardar('rh-lang',lang);fechar(det);fechar(modal);render();renderNews();mostrar(location.hash.slice(1))});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;guardar('rh-lang',lang);fechar(det);fechar(modal);render();renderNews();renderColecoes();mostrar(location.hash.slice(1))});
 
 /* Novidades: entradas escritas à mão (PT e EN). Se existir news.json (gerado automaticamente da Steam), as notícias novas entram no topo. */
 const NOVIDADES=[
@@ -265,12 +265,84 @@ function abrirNews(n,bt){last=bt;const [,m,d]=n.data.split('-');
 document.getElementById('nmx').addEventListener('click',()=>fechar(nmod));
 nmod.addEventListener('click',e=>{if(e.target===nmod)fechar(nmod)});
 addEventListener('keydown',e=>{if(e.key==='Escape')fechar(nmod)});
-function mostrar(v){if(v!=='novidades')v='chaves';
+/* Coleções: dados conferidos com o MetaForge (metaforge.app/rob-run/pt/collections) em 08/12/2026.
+   [valor do caixote, valor dos itens soltos, [[nome PT, nome EN, quantidade, imagem?], ...]] */
+const COLECOES=[
+ [500000, 68830, [["Faca Colecionável Nightfall", "Nightfall Collectible Knife", 1, "nightfall-collectible-knife.png"], ["Isqueiro SkyDragon", "SkyDragon Lighter", 1, "skydragon-lighter.png"], ["Perfume DUCHEE", "DUCHEE Perfume", 1, "duchee-perfume.png"]]],
+ [500000, 75460, [["Fogareiro de Alta Precisão", "High-precision Stove", 1, "high-precision-stove.png"], ["Baralho Joker's Choice", "Joker's Choice Deck", 1, "joker-s-choice-deck.png"], ["Kit de Pólvora Refinada", "Refined Gunpowder Kit", 1, "refined-gunpowder-kit.png"]]],
+ [500000, 77390, [["Gibi MASK", "MASK Comic Book", 1, "mask-comic-book.png"], ["Colar PENARAI", "PENARAI Necklace", 1, "penarai-necklace.png"], ["Emblema da Royal Motors", "Royal Motors Emblem", 1, "royal-motors-emblem.png"]]],
+ [500000, 77660, [["Compressor Automotivo Premium", "Premium Car Compressor", 1, "premium-car-compressor.png"], ["Telefone Tuver", "Tuver Phone", 1, "tuver-phone.png"], ["Binóculo Tático Moderno", "Modern Tactical Binoculars", 1, "modern-tactical-binoculars.png"]]],
+ [500000, 77732, [["CollectiToy x TA", "CollectiToy x TA", 1, "collectitoy-x-ta.png"], ["Câmera Veicular Premium", "Premium Dashcam", 1, "premium-dashcam.png"], ["Carta de Eason McKinley", "Eason McKinley Card", 1, "eason-mckinley-card.png"]]],
+ [500000, 79762, [["Garrafa de Krystal Authority", "Krystal Authority Bottle", 1, "krystal-authority-bottle.png"], ["Relógio POLEX", "POLEX Watch", 1, "polex-watch.png"], ["Preservativos Playgirl", "Playgirl Condoms", 1, "playgirl-condoms.png"]]],
+ [500000, 82806, [["Fones de Ouvido Beat Head", "Beat Head Headphones", 1, "beat-head-headphones.png"], ["Mosquetão Tático", "Tactical Carabiner", 1, "tactical-carabiner.png"], ["Controle do Drone", "Drone Controller", 1, "drone-controller.png"]]],
+ [500000, 84592, [["Laptop PD STATION", "PD STATION Laptop", 1, "pd-station-laptop.png"], ["Bobblehead Pitbull", "Pit Bull Bobblehead", 1, "pit-bull-bobblehead.png"], ["Anel PRIDE", "PRIDE Ring", 1, "pride-ring.png"]]],
+ [500000, 87464, [["Lupas Odontológicas", "Dental Loupes", 1], ["Graxa Sintética para Armas", "Synthetic Gun Grease", 1], ["Multiferramenta Colecionável", "Collectible Multitool", 1]]],
+ [500000, 91282, [["Revista OPALINE", "OPALINE Magazine", 1], ["Brincos AMINA", "AMINA Earrings", 1], ["Ampola Cosmética", "Cosmetic Ampule", 1]]],
+ [150000, 9060, [["Estátua de Divindade", "Deity Statue", 1], ["Perfume Automotivo", "Car Perfume", 1], ["Chaveiro de Piloto", "Racer Keychain", 1]]],
+ [150000, 10104, [["Kit de Limpeza de Armas Profissional", "Professional Gun Cleaning Kit", 1], ["Graxa Profissional para Armas", "Professional Gun Grease", 1], ["Cronógrafo Balístico", "Ballistic Chronograph", 1]]],
+ [150000, 11282, [["Gibi DIGITAL SOUL", "DIGITAL SOUL Comic Book", 1], ["Perfume LACROCAS", "LACROCAS Perfume", 1], ["Preservativos Zipit", "Zipit Condoms", 1]]],
+ [150000, 11406, [["Estátua de Divindade", "Deity Statue", 1], ["Frasco com Líquido", "Vial With Liquid", 1], ["Glicosímetro", "Glucometer", 1]]],
+ [150000, 13228, [["Faca Colecionável Cyber", "Cyber Collectible Knife", 1], ["Kit de Pólvora Padrão", "Standard Gunpowder Kit", 1], ["Mosquetão Reforçado", "Reinforced Carabiner", 1]]],
+ [150000, 13326, [["Boneco CollectiToy #3", "CollectiToy #3 Figure", 1], ["Charutos Old Huba", "Old Huba Cigars", 1], ["Baralho Mystic Card Chronicles", "Mystic Card Chronicles Deck", 1]]],
+ [150000, 15316, [["Volante", "Steering Wheel", 1], ["Câmera Veicular", "Dashcam", 1], ["Laptop HUBRID", "HUBRID Laptop", 1]]],
+ [150000, 15528, [["Garrafa de Eclipse", "Eclipse Bottle", 1], ["Relógio PENARAI", "PENARAI Watch", 1], ["Colar REFIER", "REFIER Necklace", 1]]],
+ [150000, 17974, [["Console ZTX", "ZTX Console", 1], ["Fones de Ouvido DS MAX", "DS MAX Headphones", 1], ["Anel MAFFI", "MAFFI Ring", 1]]],
+ [150000, 27632, [["Garrafa de Old Pocket", "Old Pocket Bottle", 4], ["Multiferramenta Premium", "Premium Multitool", 1], ["Isqueiro RedOlive", "RedOlive Lighter", 2]]],
+ [50000, 1126, [["Frasco com Suplementos", "Vial With Supplements", 1], ["Frasco com Vacina", "Vial With Vaccine", 1], ["Oftalmoscópio", "Ophthalmoscope", 1], ["Medicamentos", "Medications", 10]]],
+ [50000, 1230, [["Termômetro", "Thermometer", 1], ["Frasco com Droga Ilegal", "Vial With Illegal Drug", 1], ["Preservativos Burex", "Burex Condoms", 1], ["Medicamentos", "Medications", 10]]],
+ [50000, 1266, [["Eletrônicos", "Electronics", 10], ["Laptop AIR-P", "AIR-P Laptop", 1], ["Smartphone G-FLOW", "G-FLOW Smartphone", 1], ["Fones de Ouvido AIRHEADS", "AIRHEADS Headphones", 1]]],
+ [50000, 1356, [["Velas de Ignição", "Spark Plugs", 1], ["Farol de Carro", "Car Headlight", 1], ["DW-04", "DW-04", 1], ["Peças de Carro", "Car Parts", 10]]],
+ [50000, 1380, [["Som Automotivo Barato", "Cheap Car Stereo", 1], ["Câmera Veicular Econômica", "Affordable Dashcam", 1], ["Dados Pendurados", "Hanging Dice", 1], ["Peças de Carro", "Car Parts", 10]]],
+ [50000, 1440, [["Garrafa de Black Pirate", "Black Pirate Bottle", 1], ["Garrafa de Severka", "Severka Bottle", 1], ["Garrafa de Happy Forester", "Happy Forester Bottle", 1], ["Álcool", "Alcohol", 10]]],
+ [50000, 1458, [["Garrafa de Fine Wine", "Fine Wine Bottle", 1], ["Garrafa de Diamond Breeze", "Diamond Breeze Bottle", 1], ["Garrafa de Omega", "Omega Bottle", 1], ["Álcool", "Alcohol", 10]]],
+ [50000, 1494, [["Conjunto de Mosquetões", "Carabiner Set", 10], ["Fogareiro de Acampamento", "Camping Stove", 1], ["Isqueiro Snap-Snap", "Snap-Snap Lighter", 1], ["Mosquetão de Aço", "Steel Carabiner", 1]]],
+ [50000, 1506, [["Eletrônicos", "Electronics", 10], ["Console Key-Ten-Do", "Key-Ten-Do Console", 1], ["Fones de Ouvido MS MIC", "MS MIC Headphones", 1], ["Smartphone D-MAX", "D-MAX Smartphone", 1]]],
+ [50000, 1570, [["Kit de Limpeza de Armas", "Gun Cleaning Kit", 1], ["Graxa para Armas", "Gun Grease", 1], ["Kit de Pólvora Básica", "Basic Gunpowder Kit", 1], ["Peças de Arma", "Weapon Parts", 10]]],
+ [50000, 1840, [["Giroscópio", "Gyroscope", 1], ["Bússola Moderna", "Modern Compass", 1], ["Faca Colecionável Imperial", "Imperial Collectible Knife", 1], ["Peças de Arma", "Weapon Parts", 10]]],
+ [50000, 2116, [["Ração de Campanha", "Field Ration", 1], ["Telêmetro a Laser", "Laser Rangefinder", 1], ["Binóculo", "Binoculars", 1], ["Conjunto de Mosquetões", "Carabiner Set", 10]]],
+ [50000, 2548, [["Brincos SUGI", "SUGI Earrings", 1], ["Relógio PEGIUET", "PEGIUET Watch", 1], ["Colar CHIPARDI", "CHIPARDI Necklace", 1], ["Bijuterias", "Costume Jewelry", 10]]],
+ [50000, 2578, [["Brincos MAFFI", "MAFFI Earrings", 1], ["Anel ALON GIA", "ALON GIA Ring", 1], ["Colar ALON GIA", "ALON GIA Necklace", 1], ["Bijuterias", "Costume Jewelry", 10]]]
+];
+
+Object.assign(EN,{'Coleções':'Collections','Novidades':'News','Ordenar':'Sort','Maior ganho':'Biggest profit','Mais barato de montar':'Cheapest to build','Caixote':'Crate','Todos':'All',
+ 'Junte o conjunto completo na Mesa de Coleções e troque por um caixote que vale muito mais que os itens soltos.':'Complete a set at the Collection Table and trade it for a crate worth far more than the loose items.',
+ 'Valores das coleções conferidos com o MetaForge. Mudam a cada patch do jogo.':'Collection values checked against MetaForge. They change with every game patch.',
+ 'Ganho':'Profit','$500 mil':'$500k','$150 mil':'$150k','$50 mil':'$50k','Itens soltos valem':'Loose items sell for','Caixote de':'Crate worth','itens':'items','coleções':'collections'});
+const NIVEL={500000:'t500',150000:'t150',50000:'t50'};
+let cOrd='ganho',cNiv=0;
+function renderColecoes(){
+ const box=document.getElementById('cols');box.replaceChildren();
+ const lista=COLECOES.filter(c=>!cNiv||c[0]===cNiv).slice()
+  .sort((a,b)=>cOrd==='ganho'?(b[0]-b[1])-(a[0]-a[1]):a[1]-b[1]);
+ lista.forEach(([caixa,soltos,itens])=>{
+  const c=el('article','col '+NIVEL[caixa]);
+  const h=el('div','colh');
+  const cx=el('div','cx');cx.append(el('small','',t('Caixote de')),el('b','',$f(caixa)));
+  const g=el('div','gan');g.append(el('small','',t('Ganho')),el('b','','+'+$f(caixa-soltos)));
+  h.append(cx,g);
+  const ul=el('ul','colit');
+  itens.forEach(([pt,en,q,img])=>{
+   const li=el('li');
+   if(img){const im=el('img');im.src='img/itens/'+img;im.alt='';im.loading='lazy';im.decoding='async';li.append(im)}
+   else li.append(el('span','ini',(lang==='en'?en:pt).replace(/^(Garrafa de |Frasco com |Fones de Ouvido |Kit de |Gibi )/,'').charAt(0)));
+   li.append(el('span','inm',lang==='en'?en:pt));
+   if(q>1)li.append(el('b','iq','×'+q));
+   ul.append(li)});
+  const f=el('div','colf');f.append(el('span','',t('Itens soltos valem')),el('b','',$f(soltos)));
+  c.append(h,ul,f);box.append(c)});
+ document.querySelectorAll('#cord button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===cOrd));
+ document.querySelectorAll('#cniv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===cNiv));
+}
+document.getElementById('cord').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;cOrd=b.dataset.o;renderColecoes()});
+document.getElementById('cniv').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;cNiv=+b.dataset.n;renderColecoes()});
+
+const TELAS={chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades'};
+function mostrar(v){if(!TELAS[v])v='chaves';
  document.querySelectorAll('.view').forEach(sec=>sec.hidden=sec.id!=='v-'+v);
  document.querySelectorAll('.menu a').forEach(m=>{if(m.dataset.v===v)m.setAttribute('aria-current','page');else m.removeAttribute('aria-current')});
- document.title='Robrun Help · '+t(v==='novidades'?'Novidades':'Chaves')}
+ document.title='Robrun Help · '+t(TELAS[v])}
 addEventListener('hashchange',()=>mostrar(location.hash.slice(1)));
 if(ler('rh-tema')==='escuro')raiz.dataset.theme='escuro';
 if(ler('rh-lang')==='en')lang='en';
-render();renderNews();mostrar(location.hash.slice(1));
+render();renderNews();renderColecoes();mostrar(location.hash.slice(1));
 }
