@@ -22,5 +22,5 @@ dist/
 .netlify/
 .vercel/
 
-# Saves locais (no GitHub as versões ficam como tags, ex.: v0.1)
+# Saves locais (no GitHub cada save vira uma branch, ex.: versao-0.1)
 versoes/

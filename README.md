@@ -22,7 +22,7 @@ Planejado para depois do design: `css/`, `js/`, `img/chaves/` e `fontes/` separa
 
 - `main`: versão estável do site (a que vai para o ar).
 - `dev`: trabalho do dia a dia. Quando estiver bom, vai para a `main`.
-- Saves viram tags: `v0.1` é a tela Chaves com a chave roxa.
+- Saves viram branches `versao-X`: `versao-0.1` é a tela Chaves com a chave roxa.
 
 ## Regras de segurança
 
