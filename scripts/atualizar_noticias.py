@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Robô de notícias do ROBRUN HELP.
+
+Lê as notícias oficiais do ROB RUN na API pública da Steam (sem chave),
+transforma tudo em texto puro e grava news.json para a aba Novidades.
+
+Segurança:
+- Não usa senha, token nem chave de API.
+- Só aceita notícias oficiais (steam_community_announcements) do app certo.
+- Remove todo HTML e BBCode: o site recebe só texto puro.
+- A URL é montada aqui, sempre em https://store.steampowered.com/.
+- Limita tamanho de título e texto e o número de notícias.
+"""
+import html
+import json
+import re
+import sys
+import urllib.request
+from datetime import datetime, timezone
+
+APP_ID = 4262460
+API = ("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
+       f"?appid={APP_ID}&count=20&maxlength=0&format=json")
+SAIDA = "news.json"
+MAX_NOTICIAS = 10
+MAX_TITULO = 140
+MAX_TEXTO = 1200
+MAX_BYTES = 2_000_000  # recusa respostas gigantes
+
+
+def baixar(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "robrun-help-news-bot"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        if r.status != 200:
+            raise RuntimeError(f"HTTP {r.status}")
+        dados = r.read(MAX_BYTES + 1)
+    if len(dados) > MAX_BYTES:
+        raise RuntimeError("resposta grande demais")
+    return json.loads(dados.decode("utf-8"))
+
+
+def texto_puro(s):
+    s = str(s or "")
+    s = re.sub(r"\[img\].*?\[/img\]", " ", s, flags=re.I | re.S)            # imagens BBCode
+    s = re.sub(r"\[(?:previewyoutube|video)[^\]]*\].*?\[/[^\]]*\]", " ", s, flags=re.I | re.S)
+    s = re.sub(r"\{STEAM_CLAN_IMAGE\}\S*", " ", s)
+    s = re.sub(r"\[\*\]", "\n• ", s)                                         # itens de lista
+    s = re.sub(r"\[/?(?:h\d|p|list|olist|tr|table)\]", "\n", s, flags=re.I)
+    s = re.sub(r"\[/?[a-z0-9]+(?:=[^\]]*)?\]", "", s, flags=re.I)            # resto do BBCode
+    s = re.sub(r"<br\s*/?>|</p>|</li>|</h\d>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]*>", "", s)                                            # resto do HTML
+    s = html.unescape(s)
+    s = re.sub(r"<[^>]*>", "", s)                                            # HTML que estava escapado
+    s = "".join(c for c in s if c in "\n\t" or (ord(c) >= 32 and ord(c) != 127))
+    s = re.sub(r"[ \t]+", " ", s)
+    s = re.sub(r"\n\s*\n+", "\n\n", s)
+    return s.strip()
+
+
+def cortar(s, n):
+    return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+
+
+def converter(resposta):
+    itens = resposta.get("appnews", {}).get("newsitems", [])
+    saida = []
+    for n in itens:
+        if n.get("feedname") != "steam_community_announcements":
+            continue
+        if int(n.get("appid", APP_ID)) != APP_ID:
+            continue
+        gid = str(n.get("gid", ""))
+        if not gid.isdigit():
+            continue
+        data = datetime.fromtimestamp(int(n.get("date", 0)), tz=timezone.utc).strftime("%Y-%m-%d")
+        saida.append({
+            "data": data,
+            "url": f"https://store.steampowered.com/news/app/{APP_ID}/view/{gid}",
+            "titulo": cortar(texto_puro(n.get("title")), MAX_TITULO) or "Atualização",
+            "texto": cortar(texto_puro(n.get("contents")), MAX_TEXTO),
+        })
+        if len(saida) >= MAX_NOTICIAS:
+            break
+    return saida
+
+
+def main():
+    noticias = converter(baixar(API))
+    if not noticias:
+        print("Nenhuma notícia recebida; news.json não foi alterado.")
+        return 0
+    with open(SAIDA, "w", encoding="utf-8") as f:
+        json.dump(noticias, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"{len(noticias)} notícias gravadas em {SAIDA}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
