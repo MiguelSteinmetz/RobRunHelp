@@ -345,7 +345,9 @@ function renderColecoes(){
 document.getElementById('cord').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;cOrd=b.dataset.o;renderColecoes()});
 document.getElementById('cniv').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;cNiv=+b.dataset.n;renderColecoes()});
 
-Object.assign(EN,{'Início':'Home','Página pensada em ajudar os players do Robrun':'A page made to help Robrun players','Site de fã · não oficial':'Fan site · unofficial'});
+Object.assign(EN,{'Início':'Home','Página pensada em ajudar os players do Robrun':'A page made to help Robrun players','Site de fã · não oficial':'Fan site · unofficial','Mini-imperatriz':'Mini Drill','Jogadores online':'Players online','Assaltos':'Heists'});
+/* Fita da tela de início: repete o conteúdo para o giro não ter emenda */
+(()=>{const r=document.querySelector('.ini-rolo');if(r){const c=[...r.children];for(let k=0;k<3;k++)c.forEach(n=>r.appendChild(n.cloneNode(true)))}})();
 const TELAS={inicio:'Início',chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades'};
 function mostrar(v){if(!TELAS[v])v='inicio';document.body.dataset.v=v;document.querySelector('.home').setAttribute('aria-label',t('Início'));
  document.querySelectorAll('.view').forEach(sec=>sec.hidden=sec.id!=='v-'+v);

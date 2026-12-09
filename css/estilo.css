@@ -198,9 +198,43 @@ h1{margin:0;font:clamp(50px,3.6vw,72px)/.95 Anton,Impact,sans-serif;text-transfo
 .home{display:block;line-height:0;border-radius:6px}
 .home:focus-visible{outline:2px solid #B794F0;outline-offset:4px}
 body[data-v=inicio] main{max-width:none;padding:0}
-.inicio{position:relative;justify-content:center;background:#18171f url(../img/inicio-fundo.webp) right center/cover no-repeat;padding:40px 8vw;min-height:480px}
+.inicio{position:relative;overflow:hidden;isolation:isolate;justify-content:center;background:#18171f;padding:40px 8vw 150px;min-height:480px}
+/* Fundo vivo (arte do Artista: print do jogo do Miguel): zoom lento de ida e volta, leve oscilação de luz e linhas de TV passando */
+/* Cena em 3 camadas do Artista (fundo, brilho, personagem), deslocadas para a direita; cada uma anda num ritmo para dar profundidade */
+.ini-cena{position:absolute;top:0;bottom:0;left:30%;right:-10%;z-index:-3;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%);mask-image:linear-gradient(90deg,transparent,#000 25%);animation:iniLuz 7s ease-in-out infinite}
+.ini-c{position:absolute;inset:0;background:50% 30%/cover no-repeat;transform-origin:50% 70%;will-change:transform}
+.ini-fundo{background-image:url(../img/inicio/camada-fundo.webp);animation:iniZoom 22s ease-in-out infinite alternate}
+.ini-brilho{background-image:url(../img/inicio/camada-brilho.webp);animation:iniBrilho 12s ease-in-out infinite alternate}
+.ini-pers{background-image:url(../img/inicio/camada-personagem.webp);animation:iniPers 22s ease-in-out infinite alternate}
+@keyframes iniBrilho{from{transform:translateX(-2%) scale(1.04)}to{transform:translateX(2%) scale(1.06)}}
+@keyframes iniPers{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-1.5%,1%)}}
+.inicio::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(24,23,31,.82) 0%,rgba(24,23,31,.35) 45%,transparent 70%);background-size:100% 4px,100% 100%;animation:iniLinhas 9s linear infinite}
+@keyframes iniZoom{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,.5%)}}
+@keyframes iniLuz{0%,100%{filter:brightness(1)}45%{filter:brightness(1.12) saturate(1.1)}48%{filter:brightness(.94)}52%{filter:brightness(1.1)}}
+@keyframes iniLinhas{to{background-position:0 120px,0 0}}
+/* Marca-d'água gigante atrás de tudo */
+.ini-marca{position:absolute;inset:0 0 0 30%;z-index:-2;display:grid;place-items:center;pointer-events:none;font:italic 400 clamp(90px,13vw,250px)/1 Anton,Impact,sans-serif;color:#F5F4F1;opacity:.12;transform:skewX(-8deg);white-space:nowrap;animation:iniMarca 20s ease-in-out infinite alternate}
+@keyframes iniMarca{to{transform:skewX(-8deg) translateX(-2.5%)}}
+/* Fita inclinada que corre na parte de baixo */
+.ini-fita{position:absolute;left:-3%;right:-3%;bottom:50px;transform:rotate(-2.5deg);background:#F5F4F1;color:#1C1A22;border-bottom:8px solid #7B3FD1;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ini-rolo{display:flex;align-items:center;gap:56px;width:max-content;padding:14px 28px;animation:iniFita 40s linear infinite}
+.ini-rolo span{display:flex;align-items:center;gap:10px}
+.ini-rolo img{width:24px;height:24px;flex:none}
+.ini-rolo b{font:italic 400 clamp(20px,1.4vw,28px)/1 Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;white-space:nowrap}
+@keyframes iniFita{to{transform:translateX(-50%)}}
+.ini-txt{position:relative;animation:iniEntra .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes iniEntra{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.ini-cena,.ini-c,.inicio::after,.ini-marca,.ini-rolo,.ini-txt{animation:none}}
 .ini-txt{max-width:min(860px,48vw)}
 .inicio h1{margin:0;line-height:0}
 .ini-logo{display:block;width:min(620px,38vw);height:auto}
 .ini-frase{margin:30px 0 0;font:700 clamp(20px,1.6vw,30px)/1.3 Archivo,system-ui,sans-serif;color:#F5F4F1}
-.ini-tag{margin:12px 0 0;font-size:clamp(13px,.85vw,16px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B794F0}
+
+/* Tela de início no tema claro: lado esquerdo papel, logo escura, cena do Artista continua à direita */
+.ini-logo-cla{display:none}
+[data-theme=claro] .ini-logo-cla{display:block}
+[data-theme=claro] .ini-logo-esc{display:none}
+[data-theme=claro] .inicio{background:#F5F4F1}
+[data-theme=claro] .inicio::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(245,244,241,.92) 0%,rgba(245,244,241,.45) 42%,transparent 68%);background-size:100% 4px,100% 100%}
+[data-theme=claro] .ini-frase{color:#1C1A22}
+[data-theme=claro] .ini-marca{color:#1C1A22;opacity:.08}
