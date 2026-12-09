@@ -345,8 +345,9 @@ function renderColecoes(){
 document.getElementById('cord').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;cOrd=b.dataset.o;renderColecoes()});
 document.getElementById('cniv').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;cNiv=+b.dataset.n;renderColecoes()});
 
-const TELAS={chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades'};
-function mostrar(v){if(!TELAS[v])v='chaves';
+Object.assign(EN,{'Início':'Home','Página pensada em ajudar os players do Robrun':'A page made to help Robrun players','Site de fã · não oficial':'Fan site · unofficial'});
+const TELAS={inicio:'Início',chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades'};
+function mostrar(v){if(!TELAS[v])v='inicio';document.body.dataset.v=v;document.querySelector('.home').setAttribute('aria-label',t('Início'));
  document.querySelectorAll('.view').forEach(sec=>sec.hidden=sec.id!=='v-'+v);
  document.querySelectorAll('.menu a').forEach(m=>{if(m.dataset.v===v)m.setAttribute('aria-current','page');else m.removeAttribute('aria-current')});
  document.title='Robrun Help · '+t(TELAS[v])}

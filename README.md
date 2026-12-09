@@ -27,7 +27,7 @@ scripts/            robôs que buscam na Steam as notícias e os jogadores onlin
 ## Branches e versões
 
 - `main`: versão estável do site (a que vai para o ar).
-- Saves viram branches `versao-X`: `versao-0.1` (chave roxa) `versao-0.2` (roxa + lendária, mapa, Novidades) e `versao-0.3` (Coleções, logo novo, contador de jogadores online).
+- Saves viram branches `versao-X`: `versao-0.1` (chave roxa) `versao-0.2` (roxa + lendária, mapa, Novidades) `versao-0.3` (Coleções, logo novo, contador de jogadores online) e `versao-0.4` (tela de início).
 
 ## Publicação
 

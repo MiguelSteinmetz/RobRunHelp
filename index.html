@@ -14,8 +14,8 @@
 </head>
 <body>
 <header class="bar">
- <img class="mark" src="img/logo.svg" alt="ROBRUN HELP" width="90" height="48">
- <nav class="menu" aria-label="Menu"><a href="#chaves" data-v="chaves" aria-current="page" data-t="Chaves">Chaves</a><a href="#colecoes" data-v="colecoes" data-t="Coleções">Coleções</a><a href="#novidades" data-v="novidades" data-t="Novidades">Novidades</a></nav>
+ <a class="home" href="#inicio" aria-label="Início"><img class="mark" src="img/logo.svg" alt="ROBRUN HELP" width="90" height="48"></a>
+ <nav class="menu" aria-label="Menu"><a href="#inicio" data-v="inicio" data-t="Início">Início</a><a href="#chaves" data-v="chaves" data-t="Chaves">Chaves</a><a href="#colecoes" data-v="colecoes" data-t="Coleções">Coleções</a><a href="#novidades" data-v="novidades" data-t="Novidades">Novidades</a></nav>
  <div class="ctrls">
   <div class="online" id="online" hidden><i class="dot"></i><b id="onN"></b><span data-t="jogando agora">jogando agora</span></div>
   <button type="button" class="tema" id="tema" aria-label="Modo escuro" data-ta="Modo escuro"><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
@@ -23,7 +23,14 @@
  </div>
 </header>
 <main>
- <div class="view" id="v-chaves">
+ <section class="view inicio" id="v-inicio" aria-labelledby="tini" hidden>
+  <div class="ini-txt">
+   <h1 id="tini"><img class="ini-logo" src="img/logo.svg" alt="ROBRUN HELP" width="620" height="332"></h1>
+   <p class="ini-frase" data-t="Página pensada em ajudar os players do Robrun">Página pensada em ajudar os players do Robrun</p>
+   <p class="ini-tag" data-t="Site de fã · não oficial">Site de fã · não oficial</p>
+  </div>
+ </section>
+ <div class="view" id="v-chaves" hidden>
  <div class="topo"><h1 data-t="Chaves">Chaves</h1><p class="sub" data-t="Quantas mini-imperatrizes você precisa para cada chave.">Quantas mini-imperatrizes você precisa para cada chave.</p></div>
  <div class="layout">
   <div class="cards" id="cards"></div>
