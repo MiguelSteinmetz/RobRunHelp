@@ -52,20 +52,29 @@ def baixar(url):
 
 
 def texto_puro(s):
+    """Converte o BBCode/HTML da Steam em texto puro (o site mostra só como texto, nunca como HTML)."""
     s = str(s or "")
-    s = re.sub(r"\[img\].*?\[/img\]", " ", s, flags=re.I | re.S)            # imagens BBCode
-    s = re.sub(r"\[(?:previewyoutube|video)[^\]]*\].*?\[/[^\]]*\]", " ", s, flags=re.I | re.S)
+    # imagens e vídeos: [img]url[/img], [img src="..."][/img], [previewyoutube=...][/previewyoutube]
+    s = re.sub(r"\[img\b[^\]]*\].*?\[/img\]", " ", s, flags=re.I | re.S)
+    s = re.sub(r"\[img\b[^\]]*\]", " ", s, flags=re.I)
+    s = re.sub(r"\[(?:previewyoutube|video)\b[^\]]*\].*?\[/[^\]]*\]", " ", s, flags=re.I | re.S)
     s = re.sub(r"\{STEAM_CLAN_IMAGE\}\S*", " ", s)
-    s = re.sub(r"\[\*\]", "\n• ", s)                                         # itens de lista
-    s = re.sub(r"\[/?(?:h\d|p|list|olist|tr|table)\]", "\n", s, flags=re.I)
-    s = re.sub(r"\[/?[a-z0-9]+(?:=[^\]]*)?\]", "", s, flags=re.I)            # resto do BBCode
+    # listas: [*][p]texto[/p][/*] vira "• texto" numa linha só
+    s = re.sub(r"\[\*\]\s*(?:\[p\b[^\]]*\]\s*)?", "\n• ", s, flags=re.I)
+    s = re.sub(r"\[/\*\]", "\n", s)
+    s = re.sub(r"\[/?(?:h\d|p|list|olist|tr|table)\b[^\]]*\]", "\n", s, flags=re.I)
+    s = re.sub(r"\[/?[a-z0-9]+(?:[= ][^\]]*)?\]", "", s, flags=re.I)         # resto do BBCode (com ou sem atributos)
     s = re.sub(r"<br\s*/?>|</p>|</li>|</h\d>", "\n", s, flags=re.I)
     s = re.sub(r"<[^>]*>", "", s)                                            # resto do HTML
     s = html.unescape(s)
     s = re.sub(r"<[^>]*>", "", s)                                            # HTML que estava escapado
+    s = re.sub(r"\[/?[a-z*][^\]\n]*$", "", s, flags=re.I)                    # tag cortada no fim do texto
     s = "".join(c for c in s if c in "\n\t" or (ord(c) >= 32 and ord(c) != 127))
     s = re.sub(r"[ \t]+", " ", s)
+    s = re.sub(r"•[ \t]*\n\s*", "• ", s)                                     # bullet sozinho na linha
+    s = re.sub(r"\n[ \t]+", "\n", s)
     s = re.sub(r"\n\s*\n+", "\n\n", s)
+    s = re.sub(r"(•[^\n]*)\n\n(?=• )", r"\1\n", s)                       # itens da lista sem linha em branco entre eles
     return s.strip()
 
 
