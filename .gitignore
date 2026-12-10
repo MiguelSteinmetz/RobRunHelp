@@ -24,3 +24,5 @@ dist/
 
 # Saves locais (no GitHub cada save vira uma branch, ex.: versao-0.1)
 versoes/
+__pycache__/
+*.pyc

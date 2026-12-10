@@ -182,6 +182,27 @@ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.cl
 
 /* Novidades: entradas escritas à mão (PT e EN). Se existir news.json (gerado automaticamente da Steam), as notícias novas entram no topo. */
 const NOVIDADES=[
+ {data:'2026-12-10',url:'https://store.steampowered.com/news/app/4262460/view/1851729137113431',titulo:{pt:'Atualização experimental',en:'Experimental update'},
+  resumo:{pt:'Atualização pequena e experimental: modo Solo temporário na cidade, bônus maior para quem joga sozinho no modo Misto, mais polícia no Misto e ajustes no status de Mais Procurado.',en:'Small experimental update: a temporary Solo mode in the city, a bigger Solo bonus in Mixed mode, more cops in Mixed and changes to the Most Wanted status.'},
+  grupos:[
+  {t:{pt:'Modo Solo e modo Misto',en:'Solo and Mixed mode'},
+   pt:[['Modo Solo temporário na cidade.','Um modo só para quem joga sozinho: quem está em grupo não entra. Nele não há bônus de Solo e só 3 policiais. É um teste e pode mudar ou sumir depois.'],
+    ['Quem joga sozinho ainda pode entrar no modo Misto.','O modo Solo é opcional. Você continua podendo jogar no Misto, junto com grupos.'],
+    ['Bônus de Solo maior no modo Misto.','Quem joga sozinho no Misto já começa com Notoriedade nível 5.'],
+    ['Mais policiais no modo Misto.','Agora são 5 policiais no Misto.']],
+   en:[['Temporary Solo mode in the city.','A mode only for solo players: people in a party cannot join. It has no Solo bonus and only 3 cops. It is a test and may change or be removed later.'],
+    ['Solo players can still join Mixed mode.','Solo mode is optional. You can still play in Mixed, together with groups.'],
+    ['Bigger Solo bonus in Mixed mode.','Solo players in Mixed now start at Notoriety level 5.'],
+    ['More cops in Mixed mode.','There are now 5 cops in Mixed.']]},
+  {t:{pt:'Polícia e Mais Procurado',en:'Cops and Most Wanted'},
+   pt:[['Polícia demora 2 segundos a mais para repor equipamento.','Os policiais levam mais tempo para reabastecer, o que dá uma pequena folga na fuga.'],
+    ['Policiais carregam menos granadas de luz (flashbang).','Menos flashbangs significa menos vezes ficar cego e surdo no meio do assalto.'],
+    ['Mudou o limite do status Mais Procurado.','Matar 3 NPCs ainda dá esse status rápido, mas agora dá para matar mais jogadores pacíficos antes de ele ativar.'],
+    ['Melhorias técnicas no anti-cheat.','Mais um reforço contra trapaceiros.']],
+   en:[['Cops take 2 seconds longer to refill gear.','Cops take longer to restock, which gives you a little breathing room when escaping.'],
+    ['Cops carry fewer flashbangs.','Fewer flashbangs means fewer times getting blinded in the middle of a heist.'],
+    ['Most Wanted threshold changed.','Killing 3 NPCs still gives you this status quickly, but you can now kill more peaceful players before it triggers.'],
+    ['Technical anti-cheat improvements.','Another push against cheaters.']]}]},
  {data:'2026-12-04',url:'https://store.steampowered.com/news/app/4262460',titulo:{pt:'Atualização',en:'Update'},
   resumo:{pt:'Atualização pequena: ajustes na cadeia, na privacidade da base, no chat de voz e na colisão dos carros, mais reforço contra trapaça. A atualização grande atrasou.',en:'Small update: changes to jail, base privacy, voice chat and car collision, plus more anti-cheat work. The big update was delayed.'},
   grupos:[
@@ -233,8 +254,12 @@ const NOVIDADES=[
     ['More people and tools against cheating.','Besides Easy Anti-Cheat, the game will have its own detection and a bigger team working on it.'],
     ['Restricted servers.','Suspicious accounts need jail time or in-game purchases and play apart from everyone, including in Looty Bay.']]}]}
 ];
-Object.assign(EN,{'Resumo':'Summary','Esc para fechar':'Esc to close','O que mudou em cada atualização do jogo.':'What changed in each game update.','Ver na Steam':'View on Steam','Mais recente':'Latest','Texto original da Steam':'Original Steam text','Notícias tiradas da página do ROB RUN na Steam.':'News taken from the ROB RUN Steam page.'});
+Object.assign(EN,{'Resumo':'Summary','Esc para fechar':'Esc to close','O que mudou em cada atualização do jogo.':'What changed in each game update.','Ver na Steam':'View on Steam','Mais recente':'Latest','Texto original da Steam':'Original Steam text','Tradução automática do texto da Steam':'Automatic translation of the Steam text','Notícias tiradas da página do ROB RUN na Steam.':'News taken from the ROB RUN Steam page.'});
 let EXTRA=[];
+/* Notícia automática: em PT usa a tradução do robô (texto puro) quando existe */
+const ntit=n=>n.titulo?(n.titulo[lang]||n.titulo.pt):(lang==='pt'&&n.title_pt||n.title);
+const ntxt=n=>lang==='pt'&&n.texto_pt?n.texto_pt:String(n.texto||'');
+const nrot=n=>lang==='pt'&&n.texto_pt?t('Tradução automática do texto da Steam'):t('Texto original da Steam');
 const MESES={pt:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 function renderNews(){
@@ -243,11 +268,11 @@ function renderNews(){
  lista.forEach((n,i)=>{
   const c=el('article','nv'+(i?' velha':''));const h=el('div','nvh');
   const [,m,d]=n.data.split('-');const dd=el('div','nvd');dd.append(el('b','',String(+d)),el('small','',MESES[lang][+m-1]));
-  const tt=el('h2','',n.titulo?(n.titulo[lang]||n.titulo.pt):n.title);if(!i)tt.append(el('span','novo',t('Mais recente')));
+  const tt=el('h2','',ntit(n));if(!i)tt.append(el('span','novo',t('Mais recente')));
   const bt=el('button','nmais','+ '+t('Detalhes'));bt.type='button';bt.addEventListener('click',()=>abrirNews(n,bt));
   h.append(dd,tt,bt);const corpo=el('div','nvc');
   if(n.grupos)n.grupos.forEach(g=>{const s=el('section');s.append(el('h3','',g.t[lang]));const ul=el('ul');(g[lang]||g.pt).forEach(x=>ul.append(el('li','',Array.isArray(x)?x[0]:x)));s.append(ul);corpo.append(s)});
-  else{const s=el('section');s.append(el('h3','',t('Texto original da Steam')),el('p','',String(n.texto||'').slice(0,1200)));corpo.append(s)}
+  else{const s=el('section');s.append(el('h3','',nrot(n)),el('p','',ntxt(n).slice(0,1400)));corpo.append(s)}
   c.append(h,corpo);box.append(c)});
  box.append(el('p','nvf',t('Notícias tiradas da página do ROB RUN na Steam.')));
 }
@@ -260,15 +285,15 @@ function pintaOnline(){const box=document.getElementById('online');if(!box)retur
 function carregaOnline(){fetch('players.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
  if(j&&Number.isFinite(j.jogadores)&&j.jogadores>=0){const h=new Date(j.hora);ON={n:Math.round(j.jogadores),h:isNaN(h)?null:h}}else ON=null;pintaOnline()}).catch(()=>{ON=null;pintaOnline()})}
 carregaOnline();setInterval(carregaOnline,60000);
-fetch('news.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{if(Array.isArray(j)){EXTRA=j.filter(x=>x&&typeof x.data==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.data)&&typeof x.url==='string'&&/^https:\/\/store\.steampowered\.com\//.test(x.url)).map(x=>({data:x.data,url:x.url,title:String(x.titulo||'Update'),texto:String(x.texto||'')}));renderNews()}}).catch(()=>{});
+fetch('news.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{if(Array.isArray(j)){EXTRA=j.filter(x=>x&&typeof x.data==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.data)&&typeof x.url==='string'&&/^https:\/\/store\.steampowered\.com\//.test(x.url)).map(x=>({data:x.data,url:x.url,title:String(x.titulo||'Update'),texto:String(x.texto||''),title_pt:typeof x.titulo_pt==='string'?x.titulo_pt:'',texto_pt:typeof x.texto_pt==='string'?x.texto_pt:''}));renderNews()}}).catch(()=>{});
 const nmod=document.getElementById('nmod');
 function abrirNews(n,bt){last=bt;const [,m,d]=n.data.split('-');
  document.getElementById('nmd').textContent=`${+d} ${MESES[lang][+m-1]}`;
- document.getElementById('nmt').textContent=n.titulo?(n.titulo[lang]||n.titulo.pt):n.title;
+ document.getElementById('nmt').textContent=ntit(n);
  const c=document.getElementById('nmc');c.replaceChildren();
  if(n.resumo){const r=el('div','nres');r.append(el('small','',t('Resumo')),el('p','',n.resumo[lang]));c.append(r)}
  if(n.grupos)n.grupos.forEach(g=>{c.append(el('h4','',g.t[lang]));const ul=el('ul','nitens');(g[lang]||g.pt).forEach(([a,b])=>{const li=el('li');li.append(el('b','',a),el('span','',b));ul.append(li)});c.append(ul)});
- else c.append(el('p','ntexto',String(n.texto||'').slice(0,4000)));
+ else{c.append(el('h4','',nrot(n)),el('p','ntexto',ntxt(n).slice(0,4000)))}
  const ln=document.getElementById('nml');ln.href=n.url;
  nmod.hidden=false;document.getElementById('nmx').focus()}
 document.getElementById('nmx').addEventListener('click',()=>fechar(nmod));

@@ -4,15 +4,23 @@
 Lê as notícias oficiais do ROB RUN na API pública da Steam (sem chave),
 transforma tudo em texto puro e grava news.json para a aba Novidades.
 
+Tradução (opcional): se existir a variável DEEPL_KEY (segredo do GitHub,
+nunca no site nem no repositório), o título e o texto ganham uma versão em
+português (titulo_pt, texto_pt) pela API do DeepL. Para gastar pouco da cota
+grátis, cada notícia é traduzida uma vez só: as traduções já publicadas no
+site são reaproveitadas.
+
 Segurança:
-- Não usa senha, token nem chave de API.
+- A Steam não pede chave. A chave do DeepL só existe dentro do GitHub Actions.
 - Só aceita notícias oficiais (steam_community_announcements) do app certo.
 - Remove todo HTML e BBCode: o site recebe só texto puro.
 - A URL é montada aqui, sempre em https://store.steampowered.com/.
 - Limita tamanho de título e texto e o número de notícias.
 """
+import hashlib
 import html
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -32,6 +40,9 @@ MAX_NOTICIAS = 10
 MAX_TITULO = 140
 MAX_TEXTO = 1200
 MAX_BYTES = 2_000_000  # recusa respostas gigantes
+SITE = "https://miguelsteinmetz.github.io/RobRunHelp/news.json"  # traduções já publicadas
+DEEPL = "https://api-free.deepl.com/v2/translate"
+MAX_TRADUZIR = 6000  # teto de caracteres enviados ao DeepL por rodada
 
 # Posts que não são atualização do jogo ficam de fora da aba Novidades.
 NAO_E_UPDATE = re.compile(
@@ -108,8 +119,73 @@ def converter(resposta):
     return saida
 
 
+def resumo(*partes):
+    return hashlib.sha256("\n".join(partes).encode("utf-8")).hexdigest()[:16]
+
+
+def traducoes_publicadas():
+    """Traduções que já estão no site, por url. Se falhar, começa do zero."""
+    try:
+        antigas = baixar(SITE)
+    except Exception as e:
+        print(f"Sem traduções anteriores ({type(e).__name__}).")
+        return {}
+    guardadas = {}
+    if isinstance(antigas, list):
+        for n in antigas:
+            if (isinstance(n, dict) and isinstance(n.get("url"), str) and isinstance(n.get("orig"), str)
+                    and isinstance(n.get("titulo_pt"), str) and isinstance(n.get("texto_pt"), str)):
+                guardadas[n["url"]] = n
+    return guardadas
+
+
+def deepl(textos, chave):
+    corpo = json.dumps({"text": textos, "source_lang": "EN", "target_lang": "PT-BR"}).encode("utf-8")
+    req = urllib.request.Request(DEEPL, data=corpo, method="POST", headers={
+        "Authorization": f"DeepL-Auth-Key {chave}",
+        "Content-Type": "application/json",
+        "User-Agent": "robrun-help-news-bot",
+    })
+    with urllib.request.urlopen(req, timeout=30) as r:
+        dados = json.loads(r.read(MAX_BYTES).decode("utf-8"))
+    saida = [str(t.get("text", "")) for t in dados.get("translations", [])]
+    if len(saida) != len(textos):
+        raise RuntimeError("resposta do DeepL incompleta")
+    return saida
+
+
+def traduzir(noticias):
+    chave = os.environ.get("DEEPL_KEY", "").strip()
+    if not chave:
+        print("Sem DEEPL_KEY: notícias ficam só no original.")
+        return
+    guardadas = traducoes_publicadas()
+    gasto = 0
+    for n in noticias:
+        n["orig"] = resumo(n["titulo"], n["texto"])
+        velha = guardadas.get(n["url"])
+        if velha and velha["orig"] == n["orig"]:
+            n["titulo_pt"] = cortar(texto_puro(velha["titulo_pt"]), MAX_TITULO)
+            n["texto_pt"] = cortar(texto_puro(velha["texto_pt"]), MAX_TEXTO + 200)
+            continue
+        tamanho = len(n["titulo"]) + len(n["texto"])
+        if gasto + tamanho > MAX_TRADUZIR:
+            continue  # fica para a próxima rodada
+        try:
+            titulo, texto = deepl([n["titulo"], n["texto"]], chave)
+        except Exception as e:  # nunca mostra a chave nem a resposta inteira
+            print(f"Tradução falhou ({type(e).__name__}); seguindo sem ela.")
+            return
+        gasto += tamanho
+        # a resposta também é tratada como dado de fora: vira texto puro e tem tamanho limitado
+        n["titulo_pt"] = cortar(texto_puro(titulo), MAX_TITULO)
+        n["texto_pt"] = cortar(texto_puro(texto), MAX_TEXTO + 200)
+    print(f"Tradução: {gasto} caracteres enviados ao DeepL nesta rodada.")
+
+
 def main():
     noticias = converter(baixar(API))
+    traduzir(noticias)
     if not noticias:
         print("Nenhuma notícia recebida; news.json não foi alterado.")
         return 0
