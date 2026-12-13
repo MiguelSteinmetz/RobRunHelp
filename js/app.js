@@ -170,7 +170,6 @@ document.getElementById('cards').addEventListener('click',e=>{const b=e.target.c
 document.getElementById('mx').addEventListener('click',()=>fechar(modal));
 document.getElementById('dx').addEventListener('click',()=>fechar(det));
 [modal,det].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)fechar(m)}));
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!det.hidden)fechar(det);if(!modal.hidden)fechar(modal)});
 
 /* tema e idioma, lembrados entre visitas quando o navegador deixa */
 const guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -298,7 +297,15 @@ function abrirNews(n,bt){last=bt;const [,m,d]=n.data.split('-');
  nmod.hidden=false;document.getElementById('nmx').focus()}
 document.getElementById('nmx').addEventListener('click',()=>fechar(nmod));
 nmod.addEventListener('click',e=>{if(e.target===nmod)fechar(nmod)});
-addEventListener('keydown',e=>{if(e.key==='Escape')fechar(nmod)});
+/* Teclado nas janelas: Esc fecha e Tab fica preso dentro da janela aberta */
+addEventListener('keydown',e=>{const m=[nmod,det,modal].find(x=>!x.hidden);if(!m)return;
+ if(e.key==='Escape'){fechar(m);return}
+ if(e.key!=='Tab')return;
+ const f=[...m.querySelectorAll('a[href],button:not([disabled])')];if(!f.length)return;
+ const a=f[0],z=f[f.length-1],at=document.activeElement;
+ if(!m.contains(at)){e.preventDefault();(e.shiftKey?z:a).focus()}
+ else if(e.shiftKey&&at===a){e.preventDefault();z.focus()}
+ else if(!e.shiftKey&&at===z){e.preventDefault();a.focus()}});
 /* Coleções: dados conferidos com o MetaForge (metaforge.app/rob-run/pt/collections) em 08/12/2026.
    [valor do caixote, valor dos itens soltos, [[nome PT, nome EN, quantidade, imagem em img/itens/], ...]] */
 const COLECOES=[
@@ -370,7 +377,10 @@ function renderColecoes(){
 document.getElementById('cord').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;cOrd=b.dataset.o;renderColecoes()});
 document.getElementById('cniv').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;cNiv=+b.dataset.n;renderColecoes()});
 
-Object.assign(EN,{'Início':'Home','Página pensada em ajudar os players do Robrun':'A page made to help Robrun players','Site de fã · não oficial':'Fan site · unofficial','Mini-imperatriz':'Mini Drill','Jogadores online':'Players online','Assaltos':'Heists'});
+Object.assign(EN,{'Início':'Home','Página pensada em ajudar os players do Robrun':'A page made to help Robrun players','Site de fã · não oficial':'Fan site · unofficial','Mini-imperatriz':'Mini Drill','Jogadores online':'Players online','Assaltos':'Heists',
+ 'ROB RUN é marca da Kefir, sem ligação com este site. Imagens e nomes do jogo são dos seus donos.':'ROB RUN is a trademark of Kefir, not affiliated with this site. Game images and names belong to their owners.',
+ 'Dados de guias da comunidade:':'Data from community guides:',
+ 'Sem cookies nem rastreamento.':'No cookies or tracking.'});
 /* Fita da tela de início: repete o conteúdo para o giro não ter emenda */
 (()=>{const r=document.querySelector('.ini-rolo');if(r){const c=[...r.children];for(let k=0;k<3;k++)c.forEach(n=>r.appendChild(n.cloneNode(true)))}})();
 const TELAS={inicio:'Início',chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades'};
