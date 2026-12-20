@@ -181,6 +181,58 @@ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.cl
 
 /* Novidades: entradas escritas à mão (PT e EN). Se existir news.json (gerado automaticamente da Steam), as notícias novas entram no topo. */
 const NOVIDADES=[
+ {data:'2026-12-18',url:'https://store.steampowered.com/news/app/4262460/view/1852363463737177',titulo:{pt:'Atualização de Natal',en:'Christmas update'},
+  resumo:{pt:'Atualização pequena de Natal: decoração na cidade, caixas de presente com loot, skins novas, carga muito valiosa no evento, pagamento com dinheiro ou banco, arame farpado e mudanças nas regras de rendição aos federais.',en:'Small Christmas update: city decorations, gift boxes with loot, new skins, extremely valuable cargo in the event, pay with cash or bank, barbed wire and changes to the rules for surrendering to the feds.'},
+  grupos:[
+  {t:{pt:'Natal e loot',en:'Christmas and loot'},
+   pt:[['Decoração de Natal nos locais e cargas novas em forma de caixa de presente.','A cidade ganhou enfeites de fim de ano e algumas cargas agora parecem presentes.'],
+    ['Pacote novo de skins de Natal.','Visuais temáticos para o seu personagem.'],
+    ['Caixas de presente que podem ser abertas aparecem como loot.','Dentro pode vir item comum ou item bem valioso.'],
+    ['Novos itens de loot de raridade mais alta.','Alguns deles podem ser abertos no inventário.'],
+    ['Evento Carga Valiosa pode dar carga extremamente valiosa.','Durante o evento da cidade, existe chance de vir uma carga muito mais cara no lugar da normal.'],
+    ['Carros decorativos espalhados pela cidade, em teste.','Veículos parados aparecem em lugares aleatórios. É um teste.']],
+   en:[['Christmas decorations in locations and new cargo that looks like gift boxes.','The city got holiday decorations and some cargo now looks like presents.'],
+    ['New holiday skin pack.','Themed looks for your character.'],
+    ['Openable gift boxes can drop as loot.','Inside you can find common or very valuable items.'],
+    ['New higher-rarity loot items.','Some of them can be opened in your inventory.'],
+    ['Valuable Cargo event can give extremely valuable cargo.','During the city event there is a chance of much pricier cargo instead of the regular one.'],
+    ['Decorative cars placed around the city, as a test.','Parked vehicles show up in random spots. It is a trial.']]},
+  {t:{pt:'Jogo e polícia',en:'Gameplay and cops'},
+   pt:[['Viatura comum da polícia agora leva 2 jogadores, não 4.','Menos policiais por carro.'],
+    ['Velocidade ajustada para quem carrega certos consumíveis.','Remédios, placas de colete e granadas mudam quanto você anda mais devagar.'],
+    ['Na compra com comerciante ou ao liberar conexões, você escolhe pagar com dinheiro ou banco.','Dá também para misturar as duas formas de pagamento.'],
+    ['Zonas que causam dano, como arame farpado em cercas.','No posto de controle abandonado o arame já está na cerca. Na sua base, precisa do módulo de cerca certo.']],
+   en:[['Standard police car now seats 2 players instead of 4.','Fewer cops per car.'],
+    ['Movement speed adjusted when carrying certain consumables.','Medicine, armor plates and grenades change how much you slow down.'],
+    ['When buying from a trader or unlocking connections, you choose to pay with cash or bank.','Mixed payment is also possible.'],
+    ['Damage zones, such as barbed wire on fences.','At the abandoned checkpoint it is already on the fence. At your base you need the right fence module.']]},
+  {t:{pt:'Base, despejo e federais',en:'Base, eviction and feds'},
+   pt:[['Direito de Despejo voltou à troca, mas pede mais decodificadores.','E o despejo em si agora demora mais.'],
+    ['Novas regras para se entregar aos federais.','Se você se entregar com o bloqueio de raid da base ativo, aparece um aviso. Se entregar antes de o bloqueio acabar, o que está na base pode virar loot e não conta para o seu tempo de prisão.'],
+    ['Não dá mais para destruir itens valiosos do inventário com bloqueio de raid ativo.','Evita sumir com o loot de propósito durante um raid.'],
+    ['Janelas mais fáceis de usar, melhorias técnicas e correções.','Ajustes menores em várias partes do jogo.']],
+   en:[['Eviction Right is back in barter, but needs more decoders.','The eviction itself now takes longer too.'],
+    ['New rules for surrendering to the feds.','If you turn yourself in while your base has an active raid block, a warning appears. Surrender before it ends and your base contents may drop as loot and will not count toward your jail time.'],
+    ['Valuable inventory items can no longer be destroyed during an active raid block.','Stops people from wiping loot on purpose during a raid.'],
+    ['Friendlier UI windows, technical improvements and fixes.','Smaller tweaks across the game.']]}]},
+ {data:'2026-12-18',url:'https://store.steampowered.com/news/app/4262460/view/1852363463736765',titulo:{pt:'Estamos na final!',en:'We made the finals!'},
+  resumo:{pt:'ROB RUN é finalista do Steam Awards 2026 na categoria "Indescritível" (Defies Description). A votação vai até 2 de janeiro.',en:'ROB RUN is a finalist in the Steam Awards 2026 in the "Defies Description" category. Voting ends on January 2.'},
+  grupos:[
+  {t:{pt:'Steam Awards 2026',en:'Steam Awards 2026'},
+   pt:[['ROB RUN é finalista na categoria "Indescritível" (Defies Description).','Graças às indicações dos jogadores, poucas semanas depois do lançamento em acesso antecipado.'],
+    ['Como votar: abra a página de votação do Steam Awards, ache a categoria "Indescritível" e escolha ROB RUN.','Depois é só confirmar o voto.'],
+    ['A votação fecha em 2 de janeiro, às 15h (horário de Brasília).','10h no horário do Pacífico (PT), 18h GMT.']],
+   en:[['ROB RUN is a finalist in the "Defies Description" category.','Thanks to player nominations, just weeks after the Early Access launch.'],
+    ['How to vote: open the Steam Awards voting page, find "Defies Description" and pick ROB RUN.','Then confirm your vote.'],
+    ['Voting closes on January 2 at 10:00 AM PT.','1:00 PM ET, 18:00 GMT, 19:00 CET.']]}]},
+ {data:'2026-12-11',url:'https://store.steampowered.com/news/app/4262460/view/1851729137119017',titulo:{pt:'Correção rápida',en:'Hotfix'},
+  resumo:{pt:'Correção pequena: novas regras de pareamento na cidade e a volta dos 4 policiais no modo Misto.',en:'Small fix: new matchmaking rules in the city and 4 cops back in Mixed mode.'},
+  grupos:[
+  {t:{pt:'Mudanças',en:'Changes'},
+   pt:[['Pareamento ajustado na cidade.','Diminui encontros entre jogadores de servidores com idades de wipe muito diferentes.'],
+    ['Voltaram os 4 policiais no modo Misto.','Desfaz o aumento para 5 policiais da atualização de 10/12.']],
+   en:[['Matchmaking adjusted in the city.','Fewer encounters between players from servers with very different wipe ages.'],
+    ['4 cops are back in Mixed mode.','Reverts the increase to 5 cops from the 12/10 update.']]}]},
  {data:'2026-12-10',url:'https://store.steampowered.com/news/app/4262460/view/1851729137113431',titulo:{pt:'Atualização experimental',en:'Experimental update'},
   resumo:{pt:'Atualização pequena e experimental: modo Solo temporário na cidade, bônus maior para quem joga sozinho no modo Misto, mais polícia no Misto e ajustes no status de Mais Procurado.',en:'Small experimental update: a temporary Solo mode in the city, a bigger Solo bonus in Mixed mode, more cops in Mixed and changes to the Most Wanted status.'},
   grupos:[
@@ -251,7 +303,72 @@ const NOVIDADES=[
    en:[['New ban wave.','More than 200,000 cheater accounts were blocked at once.'],
     ['Some new mechanics were delayed.','Some promised features will take longer because the team is focused on anti-cheat.'],
     ['More people and tools against cheating.','Besides Easy Anti-Cheat, the game will have its own detection and a bigger team working on it.'],
-    ['Restricted servers.','Suspicious accounts need jail time or in-game purchases and play apart from everyone, including in Looty Bay.']]}]}
+    ['Restricted servers.','Suspicious accounts need jail time or in-game purchases and play apart from everyone, including in Looty Bay.']]}]},
+ {data:'2026-11-20',url:'https://store.steampowered.com/news/app/4262460/view/1849827110432538',titulo:{pt:'Notas da atualização',en:'Patch notes'},
+  resumo:{pt:'Atualização pequena: mais formas de pegar trapaceiros, amigos online na lista de servidores, personalização mais fácil e rede mais rápida.',en:'Small update: more ways to catch cheaters, online friends in the server list, easier customization and better network performance.'},
+  grupos:[
+  {t:{pt:'Mudanças',en:'Changes'},
+   pt:[['Mais métodos para detectar trapaceiros.','Reforço do anti-cheat.'],
+    ['Amigos online aparecem na lista de servidores.','Você vê em qual servidor seus amigos já estão jogando.'],
+    ['O jogo confere se há vaga de policial antes de abrir a escolha de equipamento.','Evita escolher o equipamento e descobrir que não tem vaga.'],
+    ['Personalização mais fácil e mais conjuntos de skins.','Inclusive conjuntos com skins avulsas.'],
+    ['Nome do dono do terreno some quando ele sai do servidor.','Evita confusão quando ele volta ao mesmo servidor.'],
+    ['Aviso para quem compra contrabando sem ter local de casa.','Você é avisado antes de comprar.'],
+    ['Correções de tradução e rede mais rápida.','Melhor desempenho de conexão.']],
+   en:[['More cheater detection methods.','Stronger anti-cheat.'],
+    ['Online friends show in the server list.','You can see which server your friends are already playing on.'],
+    ['The game checks for a free cop slot before opening gear selection.','No more picking gear only to find there is no slot.'],
+    ['Easier customization and more skin sets.','Including sets with single skins.'],
+    ['Settlement owner names are hidden after they leave the server.','Avoids confusion when they rejoin the same server.'],
+    ['Warning when buying contraband without a home location.','You get warned before buying.'],
+    ['Localization fixes and better network performance.','Smoother connection.']]}]},
+ {data:'2026-11-17',url:'https://store.steampowered.com/news/app/4262460/view/1849458702693254',titulo:{pt:'Notas da atualização',en:'Patch notes'},
+  resumo:{pt:'Ajustes de qualidade de vida, novos limites de tempo de prisão e conexão mais estável.',en:'Quality-of-life tweaks, new Jail Time limits and more stable connection.'},
+  grupos:[
+  {t:{pt:'Mudanças',en:'Changes'},
+   pt:[['Filtro de palavrões nos nomes de personagem.','Nomes ofensivos são bloqueados.'],
+    ['Botão de Denunciar mais visível na tela de morte.','Fica mais fácil denunciar trapaceiros.'],
+    ['Entregas (Shipments) no menu do Lenny.','Mais um atalho no menu de contexto.'],
+    ['Progresso e pontos do Passe de Batalha passam junto se você trocar de região.','Você não perde nada ao mudar de região.'],
+    ['Opção de inverter o eixo Y do mouse.','Nas configurações.'],
+    ['Limites diário e geral para o Tempo de Prisão.','O tempo de prisão agora tem teto.'],
+    ['Sem terreno ou sem Tempo de Prisão, não há chat de voz na Prisão nem no Motel do Lenny.','Ajuda contra spam de contas novas.'],
+    ['Direito de Despejo saiu da troca por enquanto.','Removido temporariamente.'],
+    ['Conexão mais estável.','Menos quedas.']],
+   en:[['Profanity filter for character names.','Offensive names are blocked.'],
+    ['Report button more visible on the death screen.','Easier to report cheaters.'],
+    ['Shipments added to Lenny\u2019s context menu.','One more shortcut in the menu.'],
+    ['Progress and Battle Pass points carry over when you change regions.','You lose nothing when switching regions.'],
+    ['Option to invert the mouse Y-axis.','In the settings.'],
+    ['Daily and overall limits for Jail Time.','Jail Time now has a cap.'],
+    ['Without a land plot or Jail Time, no voice chat in Prison or at Lenny\u2019s Motel.','Helps against spam from new accounts.'],
+    ['Eviction Rights temporarily removed from barter.','Removed for now.'],
+    ['More stable connection.','Fewer disconnects.']]}]},
+ {data:'2026-11-13',url:'https://store.steampowered.com/news/app/4262460/view/1849192144187218',titulo:{pt:'Respostas às perguntas mais frequentes',en:'Answers to the most frequent questions'},
+  resumo:{pt:'A equipe respondeu as dúvidas mais comuns: o que vai mudar, o que fica como está e por quê.',en:'The team answered the most common questions: what will change, what stays as it is, and why.'},
+  grupos:[
+  {t:{pt:'O que vai mudar',en:'What will change'},
+   pt:[['Entrar na polícia vai ficar mais fácil.','Mais policiais mexem no equilíbrio, então vão com cuidado, mas vão melhorar a espera por vaga.'],
+    ['Trocar de servidor vai ficar mais simples.','Hoje é preciso se entregar e voltar para a prisão.'],
+    ['Conserto de armas está planejado.','Hoje o equipamento perde durabilidade a cada morte, sem conserto.'],
+    ['Terrenos mais difíceis de invadir a pé ou de carro.','Hoje dá para pular a cerca com o carro.'],
+    ['Itens valiosos mais protegidos de venda sem querer.','Vão deixar mais claro para que serve chave, bilhete de loteria, jammer etc.'],
+    ['Servidores na Ásia e Oceania estão em estudo.','Não antes do fim de 2026.']],
+   en:[['Joining the police will get easier.','More cops affect balance, so they will go carefully, but they will improve the wait for a slot.'],
+    ['Switching servers will get simpler.','Right now you have to surrender and go back to prison.'],
+    ['Weapon repair is planned.','Right now gear loses durability on every death, with no repair.'],
+    ['Property will be harder to breach on foot or by car.','Right now you can jump the fence in a car.'],
+    ['Valuable items better protected from accidental sale.','They will make it clearer what keys, lottery tickets, jammers etc. are for.'],
+    ['Servers in Asia and Oceania are being studied.','Not before the end of 2026.']]},
+  {t:{pt:'O que fica como está',en:'What stays the same'},
+   pt:[['Grupos continuam com no máximo 3 jogadores.','Grupos maiores diminuíam os encontros inesperados, que são o coração do jogo.'],
+    ['Policial ganha menos que criminoso.','Alto risco, alta recompensa: o policial recebe equipamento de graça e ganha uma parte do loot apreendido, com bônus se ligar a sirene e mandar o criminoso se render.'],
+    ['Jogador solo contra vários policiais.','Dá para planejar a rota, esconder o carro, desligar alarmes e usar rampas. Solo já começa com Notoriedade nível 4 e tem bônus ao vender e coletar loot.'],
+    ['Pontos de entrega continuam podendo ser vigiados (campers).','Há vários pontos para escolher. Pontos seguros com pagamento menor deixavam o jogo sem graça.']],
+   en:[['Parties stay at a maximum of 3 players.','Bigger parties reduced unexpected encounters, which are the heart of the game.'],
+    ['Cops earn less than criminals.','High risk, high reward: cops get free gear and a share of seized loot, with bonuses for using the siren and demanding surrender.'],
+    ['Solo players against several cops.','You can scout your route, hide your car, disable alarms and use ramps. Solo players start at Notoriety level 4 and get selling and loot bonuses.'],
+    ['Drop-off points can still be camped.','There are several to choose from. Safe drop-offs with lower payouts made the game dull.']]}]}
 ];
 Object.assign(EN,{'Resumo':'Summary','Esc para fechar':'Esc to close','O que mudou em cada atualização do jogo.':'What changed in each game update.','Ver na Steam':'View on Steam','Mais recente':'Latest','Texto original da Steam':'Original Steam text','Tradução automática do texto da Steam':'Automatic translation of the Steam text','Notícias tiradas da página do ROB RUN na Steam.':'News taken from the ROB RUN Steam page.'});
 let EXTRA=[];
@@ -263,7 +380,9 @@ const MESES={pt:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','no
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 function renderNews(){
  const box=document.getElementById('news');box.replaceChildren();
- const lista=[...EXTRA.filter(x=>!NOVIDADES.some(n=>n.url===x.url||n.data===x.data)),...NOVIDADES].sort((a,b)=>b.data.localeCompare(a.data));
+ /* entrada à mão substitui a do news.json com a mesma url; sem par de url, vale a mesma data */
+ const urls=new Set(EXTRA.map(x=>x.url));
+ const lista=[...EXTRA.filter(x=>!NOVIDADES.some(n=>n.url===x.url||(n.data===x.data&&!urls.has(n.url)))),...NOVIDADES].sort((a,b)=>b.data.localeCompare(a.data));
  lista.forEach((n,i)=>{
   const c=el('article','nv'+(i?' velha':''));const h=el('div','nvh');
   const [,m,d]=n.data.split('-');const dd=el('div','nvd');dd.append(el('b','',String(+d)),el('small','',MESES[lang][+m-1]));
