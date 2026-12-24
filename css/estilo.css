@@ -205,7 +205,9 @@ body[data-v=inicio] main{max-width:none;padding:0}
 .ini-c{position:absolute;inset:0;background:50% 30%/cover no-repeat;transform-origin:50% 70%;will-change:transform}
 .ini-fundo{background-image:url(../img/inicio/camada-fundo.webp);animation:iniZoom 22s ease-in-out infinite alternate}
 .ini-brilho{background-image:url(../img/inicio/camada-brilho.webp);animation:iniBrilho 12s ease-in-out infinite alternate}
-.ini-pers{background-image:url(../img/inicio/camada-personagem.webp);animation:iniPers 22s ease-in-out infinite alternate}
+.ini-pers{background-image:url(../img/inicio/camada-personagem.webp);animation:iniPers 22s ease-in-out infinite alternate,iniPisca 6s linear infinite}
+/* Piscada do personagem (pedido do Miguel): a cada 6 s, um flash rápido de luz, como lâmpada falhando; no máximo 2 piscadas seguidas */
+@keyframes iniPisca{0%,88%,100%{filter:none;opacity:1}89.5%{filter:brightness(1.7) saturate(1.3);opacity:1}91%{filter:brightness(.55);opacity:.75}92.5%{filter:brightness(1.45) contrast(1.1);opacity:1}94%{filter:none;opacity:1}}
 @keyframes iniBrilho{from{transform:translateX(-2%) scale(1.04)}to{transform:translateX(2%) scale(1.06)}}
 @keyframes iniPers{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-1.5%,1%)}}
 .inicio::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(24,23,31,.82) 0%,rgba(24,23,31,.35) 45%,transparent 70%);background-size:100% 4px,100% 100%;animation:iniLinhas 9s linear infinite}
@@ -300,3 +302,40 @@ body[data-v=inicio] main{max-width:none;padding:0}
  .ini-fita{bottom:24px}
 }
 @media(max-width:820px){.rodape{font-size:11px;padding:8px 14px}.rodape p{margin:1px 0}}
+
+/* Páginas de texto (Sobre, Privacidade, Contato) */
+.pcard{max-width:860px;background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:clamp(20px,2vw,34px);box-shadow:0 18px 40px -28px rgba(28,26,34,.5)}
+.pcard h2{margin:22px 0 6px;font:clamp(20px,1.3vw,24px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.pcard h2:first-child{margin-top:0}
+.pcard p{margin:0 0 12px;font-size:clamp(15px,.95vw,17px);line-height:1.6}
+.pcard p:last-child{margin-bottom:0}
+.pcard a{color:color-mix(in srgb,var(--roxo) 85%,var(--mixd));font-weight:700}
+.pmail{background:color-mix(in srgb,var(--roxo) 10%,var(--card));border:1.5px dashed color-mix(in srgb,var(--roxo) 50%,var(--card));border-radius:14px;padding:14px 16px;font-weight:700}
+.rodape nav{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}
+.rodape nav a{text-decoration:none;font-weight:700;padding:2px 9px;border-radius:99px}
+.rodape nav a:first-child{margin-left:-9px}
+.rodape nav a:hover{background:color-mix(in srgb,var(--tx) 10%,transparent)}
+.rodape nav a[aria-current=page]{background:var(--tx);color:var(--card)}
+
+/* Caixas de coleção (ordem do jogo) */
+.cxs{margin:0 0 22px}
+.cxs-t{font:26px/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0 0 4px}
+.cxs-s{margin:0 0 12px;font-size:14px;opacity:.7}
+.cxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:16px}
+.cxp{--k:var(--roxo);background:var(--card);border:2px solid color-mix(in srgb,var(--k) 55%,var(--bd));border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(28,26,34,.5)}
+.cxp.t500{--k:var(--ouro)}.cxp.t150{--k:var(--roxo)}
+.cxh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:color-mix(in srgb,var(--k) 16%,var(--card));border-bottom:2px solid color-mix(in srgb,var(--k) 40%,var(--bd))}
+.cxb{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--k);color:#1C1A22;font-size:20px;line-height:1}
+.cxn b{display:block;font:22px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
+.cxn small{font-size:12px;font-weight:700;opacity:.7}
+.cxsets{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;padding:14px}
+.cxset{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;text-align:center;border:1.5px solid color-mix(in srgb,var(--k) 35%,var(--linha));border-radius:14px;background:color-mix(in srgb,var(--k) 6%,var(--card));color:var(--tx);cursor:pointer;font:inherit}
+.cxset:hover,.cxset:focus-visible{border-color:var(--k);background:color-mix(in srgb,var(--k) 14%,var(--card));outline:none;transform:translateY(-2px)}
+.cxi{position:relative;display:block;width:54px;height:54px;border-radius:10px;background:color-mix(in srgb,var(--k) 12%,var(--card))}
+.cxi img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}
+.cxq{position:absolute;right:-4px;bottom:-4px;padding:1px 5px;border-radius:7px;background:var(--tx);color:var(--card);font:12px/1.3 Archivo,sans-serif;font-weight:800}
+.cxnm{font-size:12px;font-weight:700;line-height:1.2}
+.col.pisca{animation:pisca 1.1s ease 2}
+@keyframes pisca{0%,100%{box-shadow:0 18px 40px -28px rgba(28,26,34,.5)}50%{box-shadow:0 0 0 5px var(--k)}}
+@media (prefers-reduced-motion:reduce){.col.pisca{animation:none;outline:4px solid var(--k)}.cxset:hover{transform:none}}
+@media(max-width:820px){.cxsets{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;padding:10px}.cxi{width:46px;height:46px}.cxnm{font-size:11px}}

@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#1C1A22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilo.css?v=0.5.3">
+<link rel="stylesheet" href="css/estilo.css?v=0.6">
 </head>
 <body>
 <header class="bar">
@@ -63,9 +63,10 @@
  </div>
  <div class="view" id="v-colecoes" hidden>
   <div class="topo"><h1 data-t="Coleções">Coleções</h1><p class="sub" data-t="Junte o conjunto completo na Mesa de Coleções e troque por um caixote que vale muito mais que os itens soltos.">Junte o conjunto completo na Mesa de Coleções e troque por um caixote que vale muito mais que os itens soltos.</p></div>
+  <section class="cxs" aria-labelledby="cxs-t"><h2 id="cxs-t" class="cxs-t" data-t="Caixas de coleção">Caixas de coleção</h2><p class="cxs-s" data-t="Só estes itens lendários e épicos servem para montar caixa. Clique num item para ver com quais outros ele forma o conjunto.">Só estes itens lendários e épicos servem para montar caixa. Clique num item para ver com quais outros ele forma o conjunto.</p><div class="cxg" id="caixas"></div></section>
   <div class="cbar">
    <div class="seg" id="cord" role="group" aria-label="Ordenar"><span class="segl" data-t="Ordenar">Ordenar</span><button type="button" data-o="ganho" aria-pressed="true" data-t="Maior ganho">Maior ganho</button><button type="button" data-o="itens" aria-pressed="false" data-t="Mais barato de montar">Mais barato de montar</button></div>
-   <div class="seg" id="cniv" role="group" aria-label="Caixote"><span class="segl" data-t="Caixote">Caixote</span><button type="button" data-n="0" aria-pressed="true" data-t="Todos">Todos</button><button type="button" data-n="500000" aria-pressed="false" data-t="$500 mil">$500 mil</button><button type="button" data-n="150000" aria-pressed="false" data-t="$150 mil">$150 mil</button><button type="button" data-n="50000" aria-pressed="false" data-t="$50 mil">$50 mil</button></div>
+   <div class="seg" id="cniv" role="group" aria-label="Caixote"><span class="segl" data-t="Caixote">Caixote</span><button type="button" data-n="0" aria-pressed="true" data-t="Todos">Todos</button><button type="button" data-n="500000" aria-pressed="false" data-t="Lendária · $500 mil">Lendária · $500 mil</button><button type="button" data-n="150000" aria-pressed="false" data-t="Épica · $150 mil">Épica · $150 mil</button><button type="button" data-n="50000" aria-pressed="false" data-t="$50 mil">$50 mil</button></div>
   </div>
   <div class="cols" id="cols"></div>
   <p class="nvf"><span data-t="Valores e imagens das coleções: MetaForge. Os valores mudam a cada patch do jogo.">Valores e imagens das coleções: MetaForge. Os valores mudam a cada patch do jogo.</span> <a href="https://metaforge.app/rob-run/pt/collections" target="_blank" rel="noopener noreferrer">metaforge.app</a></p>
@@ -74,10 +75,33 @@
   <div class="topo"><h1 data-t="Novidades">Novidades</h1><p class="sub" data-t="O que mudou em cada atualização do jogo.">O que mudou em cada atualização do jogo.</p></div>
   <div class="news" id="news"></div>
  </div>
+ <div class="view pag" id="v-sobre" hidden>
+  <div class="topo"><h1 data-t="Sobre">Sobre</h1><p class="sub" data-t="Quem faz o ROBRUN HELP e por quê.">Quem faz o ROBRUN HELP e por quê.</p></div>
+  <article class="pcard"><p data-h="sobre1"></p><p data-h="sobre2"></p><p data-h="sobre3"></p></article>
+ </div>
+ <div class="view pag" id="v-privacidade" hidden>
+  <div class="topo"><h1 data-t="Privacidade">Privacidade</h1><p class="sub" data-t="Última atualização: 9 de dezembro de 2026.">Última atualização: 9 de dezembro de 2026.</p></div>
+  <article class="pcard">
+   <h2 data-t="O que coletamos">O que coletamos</h2><p data-h="priv1"></p>
+   <h2 data-t="O que fica no seu navegador">O que fica no seu navegador</h2><p data-h="priv2"></p>
+   <h2 data-t="Anúncios">Anúncios</h2><p data-h="priv3"></p>
+   <h2 data-t="Links para outros sites">Links para outros sites</h2><p data-h="priv4"></p>
+   <h2 data-t="Contato">Contato</h2><p data-h="priv5"></p>
+  </article>
+ </div>
+ <div class="view pag" id="v-contato" hidden>
+  <div class="topo"><h1 data-t="Contato">Contato</h1><p class="sub" data-t="Achou um erro ou tem uma sugestão? Fale com a gente.">Achou um erro ou tem uma sugestão? Fale com a gente.</p></div>
+  <article class="pcard">
+   <h2 data-t="Como falar com a gente">Como falar com a gente</h2>
+   <p class="pmail" data-h="cont0"></p>
+   <p data-h="cont1"></p>
+  </article>
+ </div>
 </main>
 <footer class="rodape">
  <p><b data-t="Site de fã · não oficial">Site de fã · não oficial</b> <span data-t="ROB RUN é marca da Kefir, sem ligação com este site. Imagens e nomes do jogo são dos seus donos.">ROB RUN é marca da Kefir, sem ligação com este site. Imagens e nomes do jogo são dos seus donos.</span></p>
  <p><span data-t="Dados de guias da comunidade:">Dados de guias da comunidade:</span> <a href="https://metaforge.app/rob-run" target="_blank" rel="noopener noreferrer">MetaForge</a>, <a href="https://wikily.gg" target="_blank" rel="noopener noreferrer">wikily.gg</a>. <span data-t="Sem cookies nem rastreamento.">Sem cookies nem rastreamento.</span></p>
+ <nav aria-label="Rodapé"><a href="#sobre" data-v="sobre" data-t="Sobre">Sobre</a><a href="#privacidade" data-v="privacidade" data-t="Privacidade">Privacidade</a><a href="#contato" data-v="contato" data-t="Contato">Contato</a></nav>
 </footer>
 <div class="modal" id="modal" hidden>
  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -103,6 +127,6 @@
   <div class="mfoot"><a id="nml" class="steam" target="_blank" rel="noopener noreferrer" data-t="Ver na Steam">Ver na Steam</a><span class="mdica" data-t="Esc ou clique fora para fechar">Esc ou clique fora para fechar</span></div>
  </div>
 </div>
-<script src="js/app.js?v=0.5.3" defer></script>
+<script src="js/app.js?v=0.6" defer></script>
 </body>
 </html>

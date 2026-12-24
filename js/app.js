@@ -118,6 +118,34 @@ const $f=v=>'$'+v.toLocaleString(lang==='en'?'en-US':'pt-BR');
 const rar=r=>`<span class="rr" data-rc="${RARCOR[r]}">${t(r)}</span>`;
 const drills=q=>lang==='en'?`${q} Mini Drill${q>1?'s':''}`:`${q} mini-imperatriz${q>1?'es':''}`;
 
+/* Páginas Sobre, Privacidade e Contato (texto fixo do próprio site) */
+Object.assign(HTML.pt,{
+ sobre1:'O <b>ROBRUN HELP</b> é um site feito por fã para ajudar quem joga <b>ROB RUN</b>: quantas mini-imperatrizes cada chave precisa, onde fica cada lugar no mapa, as coleções e as novidades de cada atualização.',
+ sobre2:'Este site é <b>não oficial</b>. Ele não tem ligação com a <b>Kefir</b>, desenvolvedora do jogo, e não é apoiado por ela. ROB RUN, seus nomes, imagens e marcas pertencem aos seus donos.',
+ sobre3:'As informações vêm do próprio jogo, das notas de atualização na Steam e de guias da comunidade, e podem mudar a cada atualização. Se achar algo errado, avise pela página de <a href="#contato">Contato</a>.',
+ priv1:'Hoje o ROBRUN HELP <b>não coleta dados pessoais</b>. Não tem cadastro, não usa cookies e não usa ferramentas de análise ou rastreamento.',
+ priv2:'O site guarda só duas preferências no armazenamento local do seu navegador: o <b>tema</b> (claro ou escuro) e o <b>idioma</b> (PT ou EN). Elas não saem do seu computador, e você pode apagá-las limpando os dados do site no navegador.',
+ priv3:'O site ainda não mostra anúncios. Se no futuro ele passar a usar o <b>Google AdSense</b>, o Google e seus parceiros poderão usar cookies para mostrar anúncios com base nas suas visitas a este e a outros sites. Você poderá desativar os anúncios personalizados nas <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Configurações de anúncios do Google</a>. Veja também <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">como o Google usa dados de sites parceiros</a>. Esta página será atualizada antes de qualquer anúncio entrar no ar.',
+ priv4:'Alguns botões levam para outros sites, como a Steam. Lá valem as regras de privacidade de cada site.',
+ priv5:'Dúvidas sobre esta política podem ser enviadas pela página de <a href="#contato">Contato</a>.',
+ cont0:'Mande um e-mail para <a href="mailto:robrunhelp@gmail.com">robrunhelp@gmail.com</a>. Pode ser erro no site, sugestão ou dica do jogo.',
+ cont1:'Não pedimos senha nem dados pessoais. Este site não tem ligação com a desenvolvedora: para suporte do jogo, procure a <a href="https://store.steampowered.com/app/4262460/" target="_blank" rel="noopener noreferrer">página do ROB RUN na Steam</a>.'});
+Object.assign(HTML.en,{
+ sobre1:'<b>ROBRUN HELP</b> is a fan-made site to help people who play <b>ROB RUN</b>: how many Mini Drills each key needs, where each place is on the map, the collections, and what changed in each update.',
+ sobre2:'This site is <b>unofficial</b>. It is not affiliated with or endorsed by <b>Kefir</b>, the game\'s developer. ROB RUN and its names, images and trademarks belong to their owners.',
+ sobre3:'The information comes from the game itself, the update notes on Steam and community guides, and it may change with each update. If you find something wrong, let us know on the <a href="#contato">Contact</a> page.',
+ priv1:'Right now ROBRUN HELP <b>does not collect personal data</b>. There are no accounts, no cookies and no analytics or tracking tools.',
+ priv2:'The site only keeps two preferences in your browser\'s local storage: the <b>theme</b> (light or dark) and the <b>language</b> (PT or EN). They never leave your computer, and you can delete them by clearing this site\'s data in your browser.',
+ priv3:'The site does not show ads yet. If it starts using <b>Google AdSense</b> in the future, Google and its partners may use cookies to show ads based on your visits to this and other websites. You will be able to turn off personalized ads in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google\'s ad settings</a>. See also <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner sites</a>. This page will be updated before any ad goes live.',
+ priv4:'Some buttons take you to other sites, such as Steam. Those sites have their own privacy rules.',
+ priv5:'Questions about this policy can be sent through the <a href="#contato">Contact</a> page.',
+ cont0:'Send an email to <a href="mailto:robrunhelp@gmail.com">robrunhelp@gmail.com</a>. It can be a mistake on the site, a suggestion or a game tip.',
+ cont1:'We never ask for passwords or personal data. This site is not affiliated with the developer: for game support, go to the <a href="https://store.steampowered.com/app/4262460/" target="_blank" rel="noopener noreferrer">ROB RUN page on Steam</a>.'});
+Object.assign(EN,{'Sobre':'About','Privacidade':'Privacy','Contato':'Contact','Quem faz o ROBRUN HELP e por quê.':'Who makes ROBRUN HELP and why.',
+ 'Última atualização: 9 de dezembro de 2026.':'Last updated: December 9, 2026.','O que coletamos':'What we collect','O que fica no seu navegador':'What stays in your browser',
+ 'Anúncios':'Ads','Links para outros sites':'Links to other sites','Achou um erro ou tem uma sugestão? Fale com a gente.':'Found a mistake or have a suggestion? Talk to us.',
+ 'Como falar com a gente':'How to reach us','Em breve: o contato oficial do site vai aparecer aqui.':'Coming soon: the site\'s official contact will appear here.'});
+
 /* A CSP bloqueia style="" no HTML. As cores e posições vão em data-* e são aplicadas aqui, pelo CSSOM (permitido). */
 const aplicarEstilos=raiz=>{
  raiz.querySelectorAll('[data-rc]').forEach(e=>e.style.setProperty('--rc',e.dataset.rc));
@@ -177,7 +205,7 @@ const ler=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const raiz=document.documentElement,btTema=document.getElementById('tema');
 function temaLabel(){const lab=raiz.dataset.theme==='escuro'?t('Modo claro'):t('Modo escuro');btTema.setAttribute('aria-label',lab);btTema.title=lab}
 btTema.addEventListener('click',()=>{raiz.dataset.theme=raiz.dataset.theme==='escuro'?'claro':'escuro';guardar('rh-tema',raiz.dataset.theme);temaLabel()});
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;guardar('rh-lang',lang);fechar(det);fechar(modal);render();renderNews();renderColecoes();if(typeof pintaOnline==="function")pintaOnline();mostrar(location.hash.slice(1))});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;guardar('rh-lang',lang);fechar(det);fechar(modal);render();renderNews();renderColecoes();renderCaixas();if(typeof pintaOnline==="function")pintaOnline();mostrar(location.hash.slice(1))});
 
 /* Novidades: entradas escritas à mão (PT e EN). Se existir news.json (gerado automaticamente da Steam), as notícias novas entram no topo. */
 const NOVIDADES=[
@@ -467,9 +495,49 @@ const COLECOES=[
 Object.assign(EN,{'Coleções':'Collections','Novidades':'News','Ordenar':'Sort','Maior ganho':'Biggest profit','Mais barato de montar':'Cheapest to build','Caixote':'Crate','Todos':'All',
  'Junte o conjunto completo na Mesa de Coleções e troque por um caixote que vale muito mais que os itens soltos.':'Complete a set at the Collection Table and trade it for a crate worth far more than the loose items.',
  'Valores e imagens das coleções: MetaForge. Os valores mudam a cada patch do jogo.':'Collection values and images: MetaForge. Values change with every game patch.',
- 'Ganho':'Profit','$500 mil':'$500k','$150 mil':'$150k','$50 mil':'$50k','Itens soltos valem':'Loose items sell for','Caixote de':'Crate worth','itens':'items','coleções':'collections'});
+ 'Ganho':'Profit','$500 mil':'$500k','$150 mil':'$150k','$50 mil':'$50k','Itens soltos valem':'Loose items sell for','Caixote de':'Crate worth','itens':'items','coleções':'collections',
+ 'Caixas de coleção':'Collection boxes','Só estes itens lendários e épicos servem para montar caixa. Clique num item para ver com quais outros ele forma o conjunto.':'Only these legendary and epic items can be used to build a box. Click an item to see which other items complete its set.',
+ 'Caixa Lendária':'Legendary Box','Caixa Épica':'Epic Box','vale':'worth','conjuntos':'sets','Conjunto':'Set','Lendária · $500 mil':'Legendary · $500k','Épica · $150 mil':'Epic · $150k'});
 const NIVEL={500000:'t500',150000:'t150',50000:'t50'};
 let cOrd='ganho',cNiv=0;
+const TIPO={500000:'Caixa Lendária',150000:'Caixa Épica'};
+/* Caixas de coleção: conjuntos na mesma ordem da tela do jogo (prints do Miguel, 14/12/2026). Chave = valor dos itens soltos. */
+const CAIXAS=[
+ [500000,'Caixa Lendária','⬢',[77732,84592,75460,77660,79762,82806,77390,91282,87464,68830]],
+ [150000,'Caixa Épica','◆',[13326,15528,13228,15316,11406,10104,27632,9060,11282,17974]]
+];
+function renderCaixas(){
+ const box=document.getElementById('caixas');box.replaceChildren();
+ CAIXAS.forEach(([caixa,nome,sim,ordem])=>{
+  const p=el('article','cxp '+NIVEL[caixa]);
+  const h=el('div','cxh');
+  h.append(el('span','cxb',sim));
+  const tt=el('div','cxn');tt.append(el('b','',t(nome)),el('small','',t('vale')+' '+$f(caixa)+' · '+ordem.length+' '+t('conjuntos')));
+  h.append(tt);
+  const g=el('div','cxsets');
+  const vistos=new Map();
+  ordem.forEach(soltos=>{
+   const col=COLECOES.find(c=>c[0]===caixa&&c[1]===soltos);if(!col)return;
+   col[2].forEach(([pt,en,q,img])=>{
+    if(vistos.has(pt)){const v=vistos.get(pt);v.q+=q;v.b.textContent='×'+v.q;v.s.append(v.b);return}
+    const nome=lang==='en'?en:pt;
+    const bt=el('button','cxset');bt.type='button';bt.dataset.alvo='col-'+caixa+'-'+soltos;bt.title=nome;
+    const s=el('span','cxi');
+    const im=el('img');im.src='img/itens/'+img;im.alt='';im.loading='lazy';im.decoding='async';s.append(im);
+    const qb=el('b','cxq','×'+q);if(q>1)s.append(qb);
+    bt.append(s,el('span','cxnm',nome));
+    vistos.set(pt,{q,b:qb,s});g.append(bt)})});
+  tt.lastChild.textContent=t('vale')+' '+$f(caixa)+' · '+vistos.size+' '+t('itens');
+  p.append(h,g);box.append(p)});
+}
+document.getElementById('caixas').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-alvo]');if(!b)return;
+ let c=document.getElementById(b.dataset.alvo);
+ if(!c){cNiv=0;renderColecoes();c=document.getElementById(b.dataset.alvo)}
+ if(!c)return;
+ c.scrollIntoView({behavior:'smooth',block:'center'});
+ c.classList.remove('pisca');void c.offsetWidth;c.classList.add('pisca');
+ setTimeout(()=>c.classList.remove('pisca'),2200)});
 function renderColecoes(){
  const box=document.getElementById('cols');box.replaceChildren();
  const lista=COLECOES.filter(c=>!cNiv||c[0]===cNiv).slice()
@@ -477,7 +545,8 @@ function renderColecoes(){
  lista.forEach(([caixa,soltos,itens])=>{
   const c=el('article','col '+NIVEL[caixa]);
   const h=el('div','colh');
-  const cx=el('div','cx');cx.append(el('small','',t('Caixote de')),el('b','',$f(caixa)));
+  c.id='col-'+caixa+'-'+soltos;
+  const cx=el('div','cx');cx.append(el('small','',t(TIPO[caixa]||'Caixote de')),el('b','',$f(caixa)));
   const g=el('div','gan');g.append(el('small','',t('Ganho')),el('b','','+'+$f(caixa-soltos)));
   h.append(cx,g);
   const ul=el('ul','colit');
@@ -502,13 +571,13 @@ Object.assign(EN,{'Início':'Home','Página pensada em ajudar os players do Robr
  'Sem cookies nem rastreamento.':'No cookies or tracking.'});
 /* Fita da tela de início: repete o conteúdo para o giro não ter emenda */
 (()=>{const r=document.querySelector('.ini-rolo');if(r){const c=[...r.children];for(let k=0;k<3;k++)c.forEach(n=>r.appendChild(n.cloneNode(true)))}})();
-const TELAS={inicio:'Início',chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades'};
+const TELAS={inicio:'Início',chaves:'Chaves',colecoes:'Coleções',novidades:'Novidades',sobre:'Sobre',privacidade:'Privacidade',contato:'Contato'};
 function mostrar(v){if(!TELAS[v])v='inicio';document.body.dataset.v=v;document.querySelector('.home').setAttribute('aria-label',t('Início'));
  document.querySelectorAll('.view').forEach(sec=>sec.hidden=sec.id!=='v-'+v);
- document.querySelectorAll('.menu a').forEach(m=>{if(m.dataset.v===v)m.setAttribute('aria-current','page');else m.removeAttribute('aria-current')});
+ document.querySelectorAll('.menu a,.rodape a').forEach(m=>{if(m.dataset.v===v)m.setAttribute('aria-current','page');else m.removeAttribute('aria-current')});
  document.title='Robrun Help · '+t(TELAS[v])}
 addEventListener('hashchange',()=>mostrar(location.hash.slice(1)));
 if(ler('rh-tema')==='escuro')raiz.dataset.theme='escuro';
 if(ler('rh-lang')==='en')lang='en';
-render();renderNews();renderColecoes();mostrar(location.hash.slice(1));
+render();renderNews();renderColecoes();renderCaixas();mostrar(location.hash.slice(1));
 }
