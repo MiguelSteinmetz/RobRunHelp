@@ -12,7 +12,7 @@ const GRUPOS=[
   ['Chave dos Hotéis','',2,[['ChaveHoteisRoxa.webp','Hotéis']],'',[['',263,666],['',332,668]],'Recanto do Sol'],
   ['Chave do Posto de Gasolina','',2,[['ChavePostodeGasolinaRoxa.webp','Posto de gasolina']],'',[['',760,556]],'Centro'],
   ['Chave das Lojas de Armas','Em cada uma das 2 lojas',2,[['ChaveLojaArmasRoxa.webp','Lojas de armas']],'',[['Recanto do Sol',305,626],['Centro',918,747]]],
-  ['Chave Mansão','',2,[['ChaveMassoesRoxa.webp','Mansão']],'',[['',310,261]],'Loraine Hills'],
+  ['Chave Mansão','',1,[['ChaveMassoesRoxa.webp','Mansão']],'',[['',310,261]],'Loraine Hills'],
   ['Chave da Loja de Equipamentos','',2,[['ChaveLojaEquipamentosRoxa.webp','Loja de equipamentos do Recanto do Sol'],['ChaveLojadeEquipamentosCentroRoxa.webp','Loja de equipamentos do centro']],RS,[['Recanto do Sol',315,588],['Centro',825,747]]]
  ]},
  {id:'lendaria',cls:'len',nome:'Chave lendária',rar:'Lendário',fonte:true,chaves:[
@@ -519,14 +519,13 @@ function renderCaixas(){
   ordem.forEach(soltos=>{
    const col=COLECOES.find(c=>c[0]===caixa&&c[1]===soltos);if(!col)return;
    col[2].forEach(([pt,en,q,img])=>{
-    if(vistos.has(pt)){const v=vistos.get(pt);v.q+=q;v.b.textContent='×'+v.q;v.s.append(v.b);return}
+    if(vistos.has(pt))return;
     const nome=lang==='en'?en:pt;
     const bt=el('button','cxset');bt.type='button';bt.dataset.alvo='col-'+caixa+'-'+soltos;bt.title=nome;
     const s=el('span','cxi');
     const im=el('img');im.src='img/itens/'+img;im.alt='';im.loading='lazy';im.decoding='async';s.append(im);
-    const qb=el('b','cxq','×'+q);if(q>1)s.append(qb);
     bt.append(s,el('span','cxnm',nome));
-    vistos.set(pt,{q,b:qb,s});g.append(bt)})});
+    vistos.set(pt,1);g.append(bt)})});
   tt.lastChild.textContent=t('vale')+' '+$f(caixa)+' · '+vistos.size+' '+t('itens');
   p.append(h,g);box.append(p)});
 }
